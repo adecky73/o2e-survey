@@ -371,9 +371,9 @@ if (window.O2E_CONFIG) { ["GITHUB_OWNER","GITHUB_REPO","GITHUB_BRANCH","GITHUB_T
 /* =====================================================================
    Workshop evaluation: questions (shared by the survey and its results page)
    Source: 20261120_Malawi_workshop_evaluation.docx; part C follows 2026_12_Malawi_workshop_agenda_draft__final.docx
-   Item codes (A1 … F3) and wording follow the paper form.
+   Version 2.0 (2 Dec 2026): shortened and regrouped on request, see migrateV1() below for the old item codes.
    ===================================================================== */
-const PW_VERSION = "1.2";
+const PW_VERSION = "2.0";
 const PW_FOLDER = "workshop-evaluation";   // folder in the private repository (facility assessment: "responses", pre-workshop survey: "pre-workshop")
 const PW_PREFIX = "EVA";                   // survey IDs: EVA-XXXX-XXXX
 const PW_FORMAT = "workshop-evaluation-response";
@@ -411,26 +411,20 @@ const SECTIONS = [
   LIK("B4","The pace and workload of the workshop were appropriate."),
   LIK("B5","The facilitators and lecturers were knowledgeable and well prepared."),
   LIK("B6","There was enough time for discussion and exchange with other participants."),
-  LIK("B7","The pre-workshop survey and the shared folder were useful."),
-  LIK("B8","Venue, catering and organisation were satisfactory."),
-  LIK("B9","Overall, I would recommend this workshop to colleagues.")
+  LIK("B7","Venue, catering and organisation were satisfactory."),
+  LIK("B8","Overall, I would recommend this workshop to colleagues.")
  ]},
  {id:"C", title:"Usefulness of the sessions", chip:"p3", noComment:1, kind:"likert", note:"1 = not useful · 2 = slightly useful · 3 = moderately useful · 4 = useful · 5 = very useful · n/a = did not attend", q:[
-  USE("C1","Context session: essential care, health emergencies & climate (HJL); health facility evaluation & the role of renewable energy (WC)","Day 1 · Context & needs assessment"),
-  USE("C2","Group work A: needs assessment of an existing health facility (incl. methods spotlight and demonstration of the evaluation tool)"),
-  USE("C3","Lecture: resilient health stations in remote areas (HJL) & EnDev’s Energising Health Project (ML)","Day 2 · Resilient facilities & renewable energy"),
+  USE("C1","Context session: essential care, health emergencies & climate in remote and resource-constrained settings (HJL)","Day 1 · Context & needs assessment"),
+  USE("C2","Health facility evaluation & the role of renewable energy (WC)"),
+  USE("C3","Lecture: resilient health stations in remote areas (HJL)","Day 2 · Resilient facilities & renewable energy"),
   USE("C4","Lecture: renewable energy supply & resilient system design (WC)"),
-  USE("C5","Group work A (cont.): from needs to technical requirements"),
-  USE("C6","Health facility design (WC) & treatment-unit design, Techne and INITIATE² (MDM)","Day 3 · Facility design & conversion plan"),
-  USE("C7","Climate-resilient infrastructure: GIS risk mapping (AR); resilient energy system & mobile energy unit for emergency response (WC)"),
-  USE("C8","Group work B: step-by-step conversion plan & emergency mode"),
-  USE("C9","Climate change-related events & health facilities (HJL); access to essential care – the role of district hospitals – health facility design (JMK)","Day 4 · Climate resilience"),
-  USE("C10","Group work C: climate risk check & flood scenario, Southern Malawi"),
-  USE("C11","Fishbowl: keeping staff motivated in remote settings","Day 5 · Costs, synthesis & presentations"),
-  USE("C12","Group work D: finalising the conversion plan – costs, funding & implementation (incl. M&E spotlight)"),
-  USE("C13","Final group-work presentations & synthesis"),
-  USE("C14","Participant presentations I–III (situation analyses / best practice)","Across the week"),
-  USE("C15","Daily ramp-up and wrap-up sessions")
+  USE("C5","Health facility design (WC) & treatment-unit design, Techne and INITIATE² (MDM)","Day 3 · Facility design & conversion plan"),
+  USE("C6","Climate-resilient infrastructure: GIS / satellite data for facility risk mapping (AR)"),
+  USE("C7","Resilient energy system & mobile energy unit for emergency response (WC)"),
+  USE("C8","Climate change-related events & health facilities (HJL)","Day 4 · Climate resilience"),
+  USE("C9","Access to essential care – the role of district hospitals – health facility design (JMK)"),
+  USE("C10","Group work A–D overall: needs assessment, conversion plan & emergency mode, climate risk check, costs & implementation","Across the week")
  ]},
  {id:"D", title:"Your competencies before and after the workshop", chip:"p4", noComment:1, kind:"prepost", note:"Choose a number from 1 (very low) to 5 (very high) twice per line: looking back, how able were you before the workshop – and how able are you now?", q:[
   COMP("D1","carry out a needs assessment of a health facility (energy, water/WASH, buildings, equipment)"),
@@ -439,14 +433,10 @@ const SECTIONS = [
   COMP("D4","assess climate-related risks for a health facility and identify adaptation measures"),
   COMP("D5","estimate costs, identify funding sources and define M&E indicators for implementation")
  ]},
- {id:"E", title:"Application and follow-up", chip:"p1", noComment:1, q:[
-  {no:"E1", label:"How likely are you to apply what you learned in your work within the next 6 months?", fields:[{id:"e1", t:"single", options:O(["1","Very unlikely"],["2","Unlikely"],["3","Unsure"],["4","Likely"],["5","Very likely"])}]},
-  {no:"E2", label:"I am interested in", fields:[{id:"e2", t:"multi", options:O(["conf","the follow-up online conference"],["eval","a health facility evaluation in my facility / district"],["pub","contributing to a joint publication"],["net","staying in contact through a peer network"],["none","none of the above",{excl:1}])}]}
- ]},
- {id:"F", title:"Your comments", chip:"p2", noComment:1, q:[
-  {no:"F1", label:"What was most useful for you – and why?", fields:[{id:"f1", t:"area", rows:5, max:4000}]},
-  {no:"F2", label:"What should be improved, added or left out in a future workshop?", fields:[{id:"f2", t:"area", rows:5, max:4000}]},
-  {no:"F3", label:"Any other comments?", fields:[{id:"f3", t:"area", rows:4, max:4000}]}
+ {id:"E", title:"Your comments", chip:"p1", noComment:1, q:[
+  {no:"E1", label:"What was most useful for you – and why?", fields:[{id:"e1", t:"area", rows:5, max:4000}]},
+  {no:"E2", label:"What should be improved, added or left out in a future workshop?", fields:[{id:"e2", t:"area", rows:5, max:4000}]},
+  {no:"E3", label:"Any other comments?", fields:[{id:"e3", t:"area", rows:4, max:4000}]}
  ]}
 ];
 SECTIONS.forEach(s => s.q.forEach(q => { q.sec = s.id; }));
@@ -474,6 +464,16 @@ function migrate(a){ return a; }
 /* Version 1.0 followed the draft agenda: C7 = group work B, C8 = climate change (Day 4), C9 = GIS / mobile energy unit.
    Since 1.1 (final agenda): C7 = GIS / mobile energy unit (now Day 3), C8 = group work B, C9 = climate change.
    Answers given with version 1.0 are moved to the new item codes. */
+/* Versions 1.1/1.2 -> 2.0. Items that still mean the same keep their answers under the new code:
+     B8 -> B7, B9 -> B8 (B7 "pre-workshop survey" removed) · C3 -> C3 (the EnDev part was dropped from the title) · C4 -> C4 · C6 -> C5 · F1–F3 -> E1–E3
+   Answers to items that were split, merged or removed cannot be carried over and are dropped:
+     C1, C7, C9 (each split into two) · group work C2, C5, C8, C10, C12 (now one item, C10) · C11, C13, C14, C15 · E1, E2 */
+function migrateV1(a){
+  const o = {b7:a.b8, b8:a.b9, c3:a.c3, c4:a.c4, c5:a.c6, e1:a.f1, e2:a.f2, e3:a.f3};
+  ["b7","b8","b9","c1","c2","c3","c4","c5","c6","c7","c8","c9","c10","c11","c12","c13","c14","c15","e1","e2","f1","f2","f3"].forEach(k => delete a[k]);
+  Object.keys(o).forEach(k => { if (typeof o[k] === "string" && o[k].trim() !== "") a[k] = o[k]; });
+  return a;
+}
 function remapAgenda(a){ const o = {c8:a.c7, c9:a.c8, c7:a.c9}; Object.keys(o).forEach(k => { if (o[k] === undefined) delete a[k]; else a[k] = o[k]; }); return a; }
 const visible = (q, a) => !q.when || q.when(a);
 function fieldAnswered(f, a){
@@ -558,12 +558,12 @@ const app = document.getElementById("app");
 function load(){
   try { const raw = localStorage.getItem(KEY); const c = raw ? JSON.parse(raw) : null;
     S.c = (c && typeof c === "object" && c.id && c.answers && typeof c.answers === "object" && !Array.isArray(c.answers)) ? c : null;
-    if (S.c) { S.c.submissions = Array.isArray(S.c.submissions) ? S.c.submissions : []; migrate(S.c.answers); if (S.c.agenda !== 2) { remapAgenda(S.c.answers); S.c.agenda = 2; save(); } }
+    if (S.c) { S.c.submissions = Array.isArray(S.c.submissions) ? S.c.submissions : []; migrate(S.c.answers); if (S.c.agenda !== 3) { if (S.c.agenda !== 2) remapAgenda(S.c.answers); migrateV1(S.c.answers); S.c.agenda = 3; save(); } }
   } catch(e){ storageOK = false; S.c = null; }
 }
 function save(){ if (!S.c) return; S.c.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(S.c)); storageOK = true; } catch(e){ storageOK = false; } }
 function makeCode(){ const b = new Uint8Array(8); try { crypto.getRandomValues(b); } catch(e){ for (let i = 0; i < 8; i++) b[i] = Math.floor(Math.random() * 256); } const ch = [...b].map(x => ID_ALPHA[x % ID_ALPHA.length]).join(""); return ch.slice(0, 4) + "-" + ch.slice(4); }
-function newSurvey(){ const id = makeCode(); const now = new Date().toISOString(); S.c = {id, code:`${PW_PREFIX}-${id}`, created:now, updated:now, consent:now, agenda:2, answers:{}, submissions:[]}; save(); }
+function newSurvey(){ const id = makeCode(); const now = new Date().toISOString(); S.c = {id, code:`${PW_PREFIX}-${id}`, created:now, updated:now, consent:now, agenda:3, answers:{}, submissions:[]}; save(); }
 const A = () => S.c.answers;
 function canon(v){
   if (Array.isArray(v)) { const a = v.map(canon).filter(x => x !== undefined); return a.length ? a.slice().sort() : undefined; }
@@ -686,7 +686,7 @@ function homeHTML(){
   return `<div class="home"><div class="welcome">
    ${storageOK ? "" : `<div class="banner">This browser does not allow saving answers on this device (for example in a private window). You can still fill in the survey, but please submit before closing the page.</div>`}
    ${n ? `<div class="note-ok" role="status"><b>Thank you, your answers have been submitted.</b><br>Survey ID <b class="mono">${esc(n.code)}</b> · ${esc(fmtAt(n.at))}. You can still change your answers on this device and submit an update.</div>` : ""}
-   <div class="eyebrow"><span class="chip p1">About 10 minutes</span><span>${esc(CONFIG.PROJECT)}</span></div>
+   <div class="eyebrow"><span class="chip p1">5–10 minutes</span><span>${esc(CONFIG.PROJECT)}</span></div>
    <h2>Workshop evaluation</h2>
    <p class="lead">International Expert Workshop “Self-Sustaining Healthcare Facilities in Remote and Resource-Constrained Settings – Development, Implementation and Maintenance”, 30 November – 4 December 2026, Lilongwe, Malawi. Thank you for taking part. Your feedback helps us to improve future workshops and to plan the follow-up activities.</p>
    ${cur}
