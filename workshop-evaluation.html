@@ -373,7 +373,7 @@ if (window.O2E_CONFIG) { ["GITHUB_OWNER","GITHUB_REPO","GITHUB_BRANCH","GITHUB_T
    Source: 20261120_Malawi_workshop_evaluation.docx; part C follows 2026_12_Malawi_workshop_agenda_draft__final.docx
    Version 2.0 (2 Dec 2026): shortened and regrouped on request, see migrateV1() below for the old item codes.
    ===================================================================== */
-const PW_VERSION = "2.2";
+const PW_VERSION = "2.3";
 const PW_FOLDER = "workshop-evaluation";   // folder in the private repository (facility assessment: "responses", pre-workshop survey: "pre-workshop")
 const PW_PREFIX = "EVA";                   // survey IDs: EVA-XXXX-XXXX
 const PW_FORMAT = "workshop-evaluation-response";
@@ -416,10 +416,13 @@ const SECTIONS = [
  {id:"C", title:"Usefulness of the sessions", chip:"p3", noComment:1, kind:"likert", note:"1 = not useful · 2 = slightly useful · 3 = moderately useful · 4 = useful · 5 = very useful · n/a = did not attend", q:[
   USE("C1","Lectures by Hans-Jörg Lang (HJL): essential care, health emergencies & climate in remote settings (Day 1); resilient health stations in remote areas (Day 2); climate change-related events & health facilities (Day 4)","Lecture series across the week"),
   USE("C2","Lectures by Walter Commerell (WC): health facility evaluation & the role of renewable energy (Day 1); renewable energy supply & resilient system design (Day 2); health facility design, resilient energy system & mobile energy unit (Day 3)"),
-  USE("C3","Treatment-unit design, Techne and INITIATE² (MDM, Day 3)","Single sessions","3"),
-  USE("C4","Climate-resilient infrastructure: GIS / satellite data for facility risk mapping (AR, Day 3)",undefined,"3"),
-  USE("C5","Access to essential care – the role of district hospitals – health facility design (JMK, Day 4)",undefined,"4"),
-  USE("C6","Group work A–D overall: needs assessment, conversion plan & emergency mode, climate risk check, costs & implementation","Group work")
+  USE("C3","Methods spotlights by Andreas Deckert (AD): elements of a situational / needs analysis for a health facility (Day 1); monitoring & evaluation of the conversion plan – indicators (Day 5)"),
+  USE("C4","EnDev’s Energising Health Project (ML, Day 2)","Single sessions","2"),
+  USE("C5","Treatment-unit design, Techne and INITIATE² (MDM, Day 3)",undefined,"3"),
+  USE("C6","Climate-resilient infrastructure: GIS / satellite data for facility risk mapping (AR, Day 3)",undefined,"3"),
+  USE("C7","Access to essential care – the role of district hospitals – health facility design (JMK, Day 4)",undefined,"4"),
+  USE("C8","Group work A–D overall: needs assessment, conversion plan & emergency mode, climate risk check, costs & implementation","Group work and participant presentations"),
+  USE("C9","Participant presentations I–III overall (situation analyses / best practice examples from the participants’ facilities)")
  ]},
  {id:"D", title:"Your competencies before and after the workshop", chip:"p4", noComment:1, kind:"prepost", note:"Choose a number from 1 (very low) to 5 (very high) twice per line: looking back, how able were you before the workshop – and how able are you now?", q:[
   COMP("D1","carry out a needs assessment of a health facility (energy, water/WASH, buildings, equipment)"),
@@ -479,6 +482,9 @@ function migrateV20(a){
 }
 /* Version 2.1 -> 2.2: "Days I attended" (old A2) removed; prior experience moves from A3 to A2 */
 function migrateV21(a){ const x = a.a3; delete a.a2; delete a.a3; if (typeof x === "string" && x.trim() !== "") a.a2 = x; return a; }
+/* Versions 2.1/2.2 -> 2.3: new items C3 (methods spotlights, AD), C4 (EnDev, ML) and C9 (participant presentations);
+   the unchanged items move: MDM C3 -> C5, GIS C4 -> C6, JMK C5 -> C7, group work C6 -> C8 */
+function migrateV22(a){ const o = {c5:a.c3, c6:a.c4, c7:a.c5, c8:a.c6}; ["c3","c4","c5","c6","c7","c8","c9"].forEach(k => delete a[k]); Object.keys(o).forEach(k => { if (typeof o[k] === "string" && o[k].trim() !== "") a[k] = o[k]; }); return a; }
 function remapAgenda(a){ const o = {c8:a.c7, c9:a.c8, c7:a.c9}; Object.keys(o).forEach(k => { if (o[k] === undefined) delete a[k]; else a[k] = o[k]; }); return a; }
 const visible = (q, a) => !q.when || q.when(a);
 function fieldAnswered(f, a){
@@ -556,12 +562,13 @@ const app = document.getElementById("app");
 function load(){
   try { const raw = localStorage.getItem(KEY); const c = raw ? JSON.parse(raw) : null;
     S.c = (c && typeof c === "object" && c.id && c.answers && typeof c.answers === "object" && !Array.isArray(c.answers)) ? c : null;
-    if (S.c) { S.c.submissions = Array.isArray(S.c.submissions) ? S.c.submissions : []; migrate(S.c.answers); if (S.c.agenda !== 5) { if (S.c.agenda !== 4) { if (S.c.agenda !== 3) { if (S.c.agenda !== 2) remapAgenda(S.c.answers); migrateV1(S.c.answers); } migrateV20(S.c.answers); } migrateV21(S.c.answers); S.c.agenda = 5; save(); } }
+    if (S.c) { S.c.submissions = Array.isArray(S.c.submissions) ? S.c.submissions : []; migrate(S.c.answers); { const g = Number(S.c.agenda) || 1;   // 1 = version 1.0, 2 = 1.1/1.2, 3 = 2.0, 4 = 2.1, 5 = 2.2, 6 = 2.3
+      if (g < 6) { if (g < 2) remapAgenda(S.c.answers); if (g < 3) migrateV1(S.c.answers); if (g < 4) migrateV20(S.c.answers); if (g < 5) migrateV21(S.c.answers); migrateV22(S.c.answers); S.c.agenda = 6; save(); } } }
   } catch(e){ storageOK = false; S.c = null; }
 }
 function save(){ if (!S.c) return; S.c.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(S.c)); storageOK = true; } catch(e){ storageOK = false; } }
 function makeCode(){ const b = new Uint8Array(8); try { crypto.getRandomValues(b); } catch(e){ for (let i = 0; i < 8; i++) b[i] = Math.floor(Math.random() * 256); } const ch = [...b].map(x => ID_ALPHA[x % ID_ALPHA.length]).join(""); return ch.slice(0, 4) + "-" + ch.slice(4); }
-function newSurvey(){ const id = makeCode(); const now = new Date().toISOString(); S.c = {id, code:`${PW_PREFIX}-${id}`, created:now, updated:now, consent:now, agenda:5, answers:{}, submissions:[]}; save(); }
+function newSurvey(){ const id = makeCode(); const now = new Date().toISOString(); S.c = {id, code:`${PW_PREFIX}-${id}`, created:now, updated:now, consent:now, agenda:6, answers:{}, submissions:[]}; save(); }
 const A = () => S.c.answers;
 function canon(v){
   if (Array.isArray(v)) { const a = v.map(canon).filter(x => x !== undefined); return a.length ? a.slice().sort() : undefined; }
