@@ -16,5 +16,5 @@ ZQD1Dk6TdAyeH+yUrFVH8WSXJgApW0QMieKYmW67eckIP/32S9L5ZpzIqpPQKuYI
 9Arj5/6fnSPJY1wpiooVd4d4BTuivb3wTUUGAzUlkWlgxljDc59t4EQPpx6J6X7f
 KB3uGgLl1zC/kDGX8FUQ4bpwrvjo8bZs1ZKcLVHS2DffAgMBAAE=
 -----END PUBLIC KEY-----`,
-  CONTACT: ""
+  CONTACT: "Dr. Andreas Deckert (a.deckert@uni-heidelberg.de), Prof. Walter Commerell (Walter.Commerell@thu.de), or Dr. Hans-Jörg Lang (hansjoerg.lang@alima.ngo)"
 };
