@@ -249,6 +249,60 @@ input.reject{animation:reject .25s;border-color:var(--warn)}
 @media (prefers-reduced-motion:reduce){input.reject{animation:none}}
 .nav-i.locked{opacity:.45;cursor:not-allowed}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---- version 3.0 ---- */
+.stick{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface)}
+.stick .top{position:static}
+.hot{display:flex;gap:4px 16px;align-items:baseline;flex-wrap:wrap;border-bottom:1px solid var(--line);background:var(--sunk);font-size:.82rem;padding-block:5px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hot-t{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer;white-space:nowrap}
+.hot-list{display:flex;gap:4px 18px;flex-wrap:wrap;min-width:0}
+.hot-list a{color:var(--ink);text-decoration:none;display:inline-flex;gap:2px 6px;align-items:baseline;flex-wrap:wrap}
+.hot-list a:hover b{text-decoration:underline}
+.hot-d{color:var(--muted);display:none;flex-basis:100%}
+.hot.open .hot-list{flex-direction:column;flex-basis:100%;gap:6px}
+.hot.open .hot-d{display:block}
+@media (max-width:760px){.hot-list{display:none}.hot.open .hot-list{display:flex}}
+.na-page{margin-top:2px;padding-top:12px;border-top:1px dashed var(--line-strong)}
+.na-tog input{width:16px;height:16px;accent-color:var(--accent);flex:none}
+.fld.is-na{background:var(--sunk);border:1px dashed var(--line-strong);border-radius:6px;padding:8px 10px}
+.flagcol{text-align:center;min-width:84px;max-width:120px;white-space:normal}
+td.flagcol input{width:18px;height:18px;accent-color:var(--accent)}
+table.g input:disabled{background:var(--sunk);opacity:.55}
+.phblock{border:1px solid var(--line);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--sunk)}
+.phlist{display:flex;flex-direction:column;gap:6px}
+.ph{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center}
+.ph img,.phx{width:64px;height:64px;object-fit:cover;border-radius:4px;background:var(--line);display:grid;place-items:center;text-align:center}
+.phn{display:flex;flex-direction:column;font-size:.78rem;min-width:0}
+.phn .mono{overflow-wrap:anywhere}
+.phmsg{color:var(--warn)}
+.dcard2{border:1px solid var(--line-strong);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.dcard2-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dlg-btns{display:flex;flex-direction:column;gap:8px}
+.dlg-btns .btn{flex-direction:column;align-items:flex-start;text-align:left;white-space:normal;gap:2px;padding:10px 14px}
+.dlg-btns .btn span{font-weight:400;font-size:.82rem}
+.modal .box{overflow:auto}
+.toast.big{font-size:1rem;line-height:1.35;padding:14px 18px;width:max-content;max-width:min(92vw,560px);text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);bottom:auto;top:38%}
+/* very low windows (phone held sideways): the bars scroll with the page so that the question stays visible */
+@media (max-height:460px){.stick{position:static}}
+/* phones: one footer row, tighter bars, so that the question keeps most of the screen */
+@media (max-width:600px){
+  .foot .in{flex-wrap:wrap;gap:8px}
+  .foot .sp{display:none}
+  .foot .f-next,.foot [data-act=return]{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;text-align:center}
+  .foot .f-block{flex-basis:100%;order:-1}
+  .stick .top{padding-block:6px}
+  .stick .pbar-wrap{padding-block:5px;gap:3px}
+  .stick .pbar{height:8px}
+  .stick .hot{padding-block:3px}
+}
+.foot .f-cancel,.foot .f-back{gap:.3em}
+/* tester notes */
+.fbbox{margin-top:18px;background:#FFFBEA;border:1px solid #E6D38C;border-radius:12px;padding:14px 14px 12px}
+.fb-h{font-weight:700;margin-bottom:4px}.fb-n{display:inline-block;min-width:1.5em;text-align:center;background:#B7791F;color:#fff;border-radius:999px;font-size:.78rem;padding:1px 6px;margin-left:4px}
+.fb-note{margin:10px 0;padding-top:10px;border-top:1px dashed #E6D38C}
+.fb-row{display:flex;gap:6px;margin-bottom:6px}.fb-row select{min-width:0;flex:1 1 0;font-size:.85rem;padding:6px 8px}
+.fbbox textarea{width:100%;min-height:74px}
+@media (min-width:1180px){.wrap.has-fb{max-width:1112px;display:grid;grid-template-columns:minmax(0,760px) 326px;gap:26px;align-items:start}.wrap.has-fb>.banner{grid-column:1/-1}.wrap.has-fb .fbbox{margin-top:0;position:sticky;top:172px;max-height:calc(100vh - 260px);overflow:auto}}
+.access .fld{margin-top:10px}.access input[type=text],.access input[type=password]{width:100%;max-width:420px}.access input[type=checkbox]{width:auto;flex:none;margin:0}
 </style>
 </head>
 <body>
@@ -273,6 +327,10 @@ const CONFIG = {
                                 // Paste it as is, or encoded ("enc:…", made in the dashboard) if this file is published on GitHub Pages.
   // Public key from the dashboard (Setup → Create key pair). Only the matching private key can decrypt the answers.
   PUBLIC_KEY: ``,
+  // Optional: store on the institute's own server instead of GitHub (see the installation instructions).
+  SERVER_URL: "",               // address of api.php, e.g. "https://survey.example.org/o2e/api.php"; if set, GitHub is not used
+  SERVER_KEY: "",               // the "survey key" from the server settings
+  ACCESS_GATE: "on",            // "on": participants enter the password once per device (file access.json in the private repository); "off": anyone with the link can start
   CONTACT: "",                  // shown to participants, e.g. "Dr. A. Example, Heidelberg Institute of Global Health"
   PROJECT: "Heidelberg Institute of Global Health (HIGH), Heidelberg University"
 };
@@ -285,6 +343,7 @@ if (window.O2E_CONFIG) { Object.keys(window.O2E_CONFIG).forEach(function(k){ var
 (function(){
 "use strict";
 const COUNTRIES = [["AF","Afghanistan"],["AL","Albania"],["DZ","Algeria"],["AS","American Samoa"],["AD","Andorra"],["AO","Angola"],["AI","Anguilla"],["AQ","Antarctica"],["AG","Antigua and Barbuda"],["AR","Argentina"],["AM","Armenia"],["AW","Aruba"],["AU","Australia"],["AT","Austria"],["AZ","Azerbaijan"],["BS","Bahamas"],["BH","Bahrain"],["BD","Bangladesh"],["BB","Barbados"],["BY","Belarus"],["BE","Belgium"],["BZ","Belize"],["BJ","Benin"],["BM","Bermuda"],["BT","Bhutan"],["BO","Bolivia"],["BQ","Bonaire, Sint Eustatius and Saba"],["BA","Bosnia and Herzegovina"],["BW","Botswana"],["BV","Bouvet Island"],["BR","Brazil"],["IO","British Indian Ocean Territory"],["BN","Brunei Darussalam"],["BG","Bulgaria"],["BF","Burkina Faso"],["BI","Burundi"],["CV","Cabo Verde"],["KH","Cambodia"],["CM","Cameroon"],["CA","Canada"],["KY","Cayman Islands"],["CF","Central African Republic"],["TD","Chad"],["CL","Chile"],["CN","China"],["CX","Christmas Island"],["CC","Cocos (Keeling) Islands"],["CO","Colombia"],["KM","Comoros"],["CG","Congo (Republic)"],["CD","Congo (Democratic Republic)"],["CK","Cook Islands"],["CR","Costa Rica"],["HR","Croatia"],["CU","Cuba"],["CW","Curaçao"],["CY","Cyprus"],["CZ","Czechia"],["CI","Côte d'Ivoire"],["DK","Denmark"],["DJ","Djibouti"],["DM","Dominica"],["DO","Dominican Republic"],["EC","Ecuador"],["EG","Egypt"],["SV","El Salvador"],["GQ","Equatorial Guinea"],["ER","Eritrea"],["EE","Estonia"],["SZ","Eswatini"],["ET","Ethiopia"],["FK","Falkland Islands (Malvinas)"],["FO","Faroe Islands"],["FJ","Fiji"],["FI","Finland"],["FR","France"],["GF","French Guiana"],["PF","French Polynesia"],["TF","French Southern Territories"],["GA","Gabon"],["GM","Gambia"],["GE","Georgia"],["DE","Germany"],["GH","Ghana"],["GI","Gibraltar"],["GR","Greece"],["GL","Greenland"],["GD","Grenada"],["GP","Guadeloupe"],["GU","Guam"],["GT","Guatemala"],["GG","Guernsey"],["GN","Guinea"],["GW","Guinea-Bissau"],["GY","Guyana"],["HT","Haiti"],["HM","Heard Island and McDonald Islands"],["VA","Holy See (Vatican City State)"],["HN","Honduras"],["HK","Hong Kong"],["HU","Hungary"],["IS","Iceland"],["IN","India"],["ID","Indonesia"],["IR","Iran"],["IQ","Iraq"],["IE","Ireland"],["IM","Isle of Man"],["IL","Israel"],["IT","Italy"],["JM","Jamaica"],["JP","Japan"],["JE","Jersey"],["JO","Jordan"],["KZ","Kazakhstan"],["KE","Kenya"],["KI","Kiribati"],["KW","Kuwait"],["KG","Kyrgyzstan"],["LA","Laos"],["LV","Latvia"],["LB","Lebanon"],["LS","Lesotho"],["LR","Liberia"],["LY","Libya"],["LI","Liechtenstein"],["LT","Lithuania"],["LU","Luxembourg"],["MO","Macao"],["MG","Madagascar"],["MW","Malawi"],["MY","Malaysia"],["MV","Maldives"],["ML","Mali"],["MT","Malta"],["MH","Marshall Islands"],["MQ","Martinique"],["MR","Mauritania"],["MU","Mauritius"],["YT","Mayotte"],["MX","Mexico"],["FM","Micronesia, Federated States of"],["MD","Moldova"],["MC","Monaco"],["MN","Mongolia"],["ME","Montenegro"],["MS","Montserrat"],["MA","Morocco"],["MZ","Mozambique"],["MM","Myanmar"],["NA","Namibia"],["NR","Nauru"],["NP","Nepal"],["NL","Netherlands"],["NC","New Caledonia"],["NZ","New Zealand"],["NI","Nicaragua"],["NE","Niger"],["NG","Nigeria"],["NU","Niue"],["NF","Norfolk Island"],["KP","North Korea"],["MK","North Macedonia"],["MP","Northern Mariana Islands"],["NO","Norway"],["OM","Oman"],["PK","Pakistan"],["PW","Palau"],["PS","Palestine, State of"],["PA","Panama"],["PG","Papua New Guinea"],["PY","Paraguay"],["PE","Peru"],["PH","Philippines"],["PN","Pitcairn"],["PL","Poland"],["PT","Portugal"],["PR","Puerto Rico"],["QA","Qatar"],["RO","Romania"],["RU","Russian Federation"],["RW","Rwanda"],["RE","Réunion"],["BL","Saint Barthélemy"],["SH","Saint Helena, Ascension and Tristan da Cunha"],["KN","Saint Kitts and Nevis"],["LC","Saint Lucia"],["MF","Saint Martin (French part)"],["PM","Saint Pierre and Miquelon"],["VC","Saint Vincent and the Grenadines"],["WS","Samoa"],["SM","San Marino"],["ST","Sao Tome and Principe"],["SA","Saudi Arabia"],["SN","Senegal"],["RS","Serbia"],["SC","Seychelles"],["SL","Sierra Leone"],["SG","Singapore"],["SX","Sint Maarten (Dutch part)"],["SK","Slovakia"],["SI","Slovenia"],["SB","Solomon Islands"],["SO","Somalia"],["ZA","South Africa"],["GS","South Georgia and the South Sandwich Islands"],["KR","South Korea"],["SS","South Sudan"],["ES","Spain"],["LK","Sri Lanka"],["SD","Sudan"],["SR","Suriname"],["SJ","Svalbard and Jan Mayen"],["SE","Sweden"],["CH","Switzerland"],["SY","Syria"],["TW","Taiwan"],["TJ","Tajikistan"],["TZ","Tanzania"],["TH","Thailand"],["TL","Timor-Leste"],["TG","Togo"],["TK","Tokelau"],["TO","Tonga"],["TT","Trinidad and Tobago"],["TN","Tunisia"],["TM","Turkmenistan"],["TC","Turks and Caicos Islands"],["TV","Tuvalu"],["TR","Türkiye"],["UG","Uganda"],["UA","Ukraine"],["AE","United Arab Emirates"],["GB","United Kingdom"],["US","United States"],["UM","United States Minor Outlying Islands"],["UY","Uruguay"],["UZ","Uzbekistan"],["VU","Vanuatu"],["VE","Venezuela"],["VN","Vietnam"],["VG","Virgin Islands, British"],["VI","Virgin Islands, U.S."],["WF","Wallis and Futuna"],["EH","Western Sahara"],["YE","Yemen"],["ZM","Zambia"],["ZW","Zimbabwe"],["AX","Åland Islands"]];
+COUNTRIES.sort((x, y) => x[1].localeCompare(y[1], "en"));
 /* ---------- helpers ---------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* Turns what people type into a plain number string ("1234.5"), or null if it is not a number.
@@ -381,6 +440,17 @@ const problems = (extra=[]) => [{v:"noprob", l:"No problems in the last 6 months
 const nfReasonsField = (id, gridId, col) => ({t:"multi", id, label:"Reasons for non-functionality", hint:"Multiple selection possible", options: opts(NF_REASONS), when: a => gridSum(a, gridId, col) > 0, depNote:"Shown because at least one device is non-functional"});
 const costField = (id, label="Running costs per year") => ({t:"money", id, label, kind:"money", hint:"Amount in local currency, for example 3000 or 3000.50, and the currency"});
 
+/* ---------- health region (question 4) and scales ---------- */
+const REGION_DEF = "Health region / district = the administrative health area (for example a health district, province or region) whose health authority is responsible for this facility.";
+const CATCH_DEF = "Catchment area = the area from which most patients of this facility come.";
+const regionName = a => filled(a.p1_hregion) ? String(a.p1_hregion).trim() : "";
+const regionRef = a => regionName(a) ? `the health region / district “${regionName(a)}”` : "the health region / district of this facility";
+const regionNote = a => regionName(a) ? `This is the region named in question ${QN("q4")}, not the catchment area of the facility.` : `${REGION_DEF} The catchment area of the facility is not meant here.`;
+const FUNC5 = [{v:"1", l:"1 – Not functional"},{v:"2", l:"2 – Barely functional (major problems)"},{v:"3", l:"3 – Basic (works, with clear limitations)"},{v:"4", l:"4 – Mostly functional (minor problems)"},{v:"5", l:"5 – Fully functional"}];
+const CLEAN5 = [{v:"1", l:"1 – Very dirty"},{v:"2", l:"2 – Dirty"},{v:"3", l:"3 – Acceptable"},{v:"4", l:"4 – Clean"},{v:"5", l:"5 – Very clean"}];
+const funcField = (id, label, extra) => Object.assign({t:"single", id, label, hint:"Your assessment on a scale from 1 (not functional) to 5 (fully functional).", options:FUNC5}, extra||{});
+const PLATE_HELP = "Take or choose a photo of the identification / specification plate (data plate). Hold the camera straight in front of the plate, fill the picture with it and avoid reflections. After the upload the tool tries to read the values from the photo and to fill in the fields below. Always check the fields afterwards.";
+
 /* ---------- static info blocks ---------- */
 const FAC_DEF = `<table><tr><th>Facility type</th><th>Definition</th></tr>${FAC_TYPES.map(f=>`<tr><td>${esc(f[1])}</td><td>${esc(f[2])}</td></tr>`).join("")}</table>`;
 const LOC_DEF = `<p><b>Essential emergency equipment: “ABCD management” + O₂</b></p><div style="overflow-x:auto"><table>
@@ -409,7 +479,7 @@ const STEPS = [
   {t:"idbox"},
   {t:"text", id:"meta_name", label:"Your name", ex:"Respondent name"},
   {t:"country", id:"meta_country", label:"Your country", ex:"Respondent country"},
-  {t:"info", html:`<p><b>Structure of the survey:</b> 1 General information · 2 Electricity · 3 Oxygen · 4 Interruption diary (2–3 weeks) · 5 Power consumers · Review & submit.</p><p>Only three answers are mandatory: your name and country, the facility type and the main electricity sources. Everything else is optional: answer what you know and leave the rest blank, or tick “Information not available”. Questions that do not apply to your facility are skipped automatically. Your answers are saved on this device, so you can stop and continue later; at the end they are sent encrypted to the workshop organisers.</p>`}
+  {t:"info", html:`<p><b>Structure of the survey:</b> 1 General information · 2 Electricity · 3 Oxygen · 4 Interruption diary (2–3 weeks) · 5 Power consumers · Review & submit.</p><p>Only three answers are mandatory: your name and country, the facility type and the main electricity sources. Everything else is optional: answer what you know and leave the rest blank, or tick “Information not available”. Questions that do not apply to your facility are skipped automatically. Your answers are saved on this device, so you can stop and continue later; at the end they are sent encrypted to the survey team. On the pages about devices you can add photos of the data plates. If you get stuck, the “Hotline chat” line at the top of each page shows whom to ask via WhatsApp (it appears once the device has been online).</p>`}
  ]},
 
 /* ---- Part 1 ---- */
@@ -418,6 +488,9 @@ const STEPS = [
   {t:"row", fields:[{t:"text", id:"p1_region", label:"Province / region", opt:1},{t:"text", id:"p1_town", label:"Town / city", opt:1}]},
   {t:"text", id:"p1_addr", label:"Facility address", opt:1},
   {t:"row", fields:[{t:"number", id:"p1_lat", label:"GPS latitude", unit:"°", step:"any", opt:1, hint:"Decimal degrees, e.g. -15.4167 (south of the equator: negative)"},{t:"number", id:"p1_lon", label:"GPS longitude", unit:"°", step:"any", opt:1, hint:"e.g. 28.2833 (west of Greenwich: negative)"}]},
+  {t:"geo"},
+  {t:"hidden", id:"p1_gps_acc", label:"Accuracy of the position captured by the device", unit:"m"},
+  {t:"hidden", id:"p1_gps_at", label:"Position captured by the device at (UTC)"}
  ],
  warn:a=>{const w=[]; if(filled(a.p1_lat)!==filled(a.p1_lon)) w.push("Only one of the two GPS coordinates is filled in. A position needs latitude and longitude."); const la=num(a.p1_lat), lo=num(a.p1_lon); if(la!=null&&lo!=null&&Number.isInteger(la)&&Number.isInteger(lo)) w.push("The coordinates have no decimals and are therefore only accurate to about 100 km. If possible, enter decimal degrees (e.g. -15.4167)."); return w;}},
 {id:"q2", part:"p1", no:2, req:1, title:"Facility type", block:a=>filled(a.p1_type)?"":"Please choose the facility type to continue.",
@@ -425,30 +498,52 @@ const STEPS = [
   {t:"single", id:"p1_type", label:"Type of facility", options:FAC_TYPES.map(f=>({v:f[0], l:f[1], d:f[2], spec: f[0]==="inf" ? "Which disease(s)?" : f[0]==="oth" ? "Specify facility type" : null}))},
   {t:"info", html:FAC_DEF, collapsed:"Definitions of facility types"}
  ]},
-{id:"q3", part:"p1", no:3, title:"Managing authority",
- fields:[{t:"single", id:"p1_auth", label:"Managing authority", options:opts([["gov","Government, public"],["govnp","Government, non-public (e.g. military)"],["pfp","Private, for-profit"],["pnp","Private, non-profit"],["oth","Other",{spec:"Specify"}]])}]},
-{id:"q4", part:"p1", no:4, sec:"Basic epidemiology of the health region", title:"Population of the health region", help:"Health region = catchment area of the health facility.",
- fields:[{t:"row", fields:[
-  {t:"number", id:"p1_pop", label:"Total population"},{t:"number", id:"p1_pop_u5", label:"Population under 5 years"},
-  {t:"number", id:"p1_pop_514", label:"Population 5–14 years"},{t:"number", id:"p1_deliv_y", label:"Estimated deliveries per year"}]}],
- warn:a=>{const t=num(a.p1_pop), u=num(a.p1_pop_u5)||0, c=num(a.p1_pop_514)||0; const w=[]; if(t!=null && u+c>t) w.push("Children under 15 exceed the total population. Please check."); const d=num(a.p1_deliv_y); if(t!=null&&t>0&&d!=null&&d>t*0.08) w.push(`${fmt(d)} deliveries per year for a population of ${fmt(t)} is unusually high (more than 80 per 1,000 inhabitants). Please check.`); return w;}},
-{id:"q5", part:"p1", no:5, title:"Number of hospitals in the health region",
- fields:[{t:"grid", id:"p1_hosp", label:"Number of facilities by type", rows:FAC_TYPES.map(f=>({k:f[0], l:f[1]})), cols:[{k:"n", l:"Number of"}]}],
- warn:a=>{const n=cell(a,"p1_hosp",a.p1_type,"n"); return (filled(a.p1_type) && n===0) ? [`Your own facility type is counted as 0. If your facility lies in this health region, it should be included.`] : [];}},
-{id:"q6", part:"p1", no:6, title:"Recent outbreaks in the health region", help:"Number of reported cases in the last 6 months. Enter 0 where there were none.",
+{id:"q3", part:"p1", no:3, title:"Managing authority, ownership & year of construction",
  fields:[
-  {t:"grid", id:"p1_outb", label:"Reported cases (last 6 months)", rows:opts([["measles","Measles"],["cholera","Cholera"],["dengue","Dengue"],["plague","Plague"],["vhf","Lassa / Ebola"],["malaria","Malaria"],["covid","SARS-CoV-2"],["leish","Leishmaniasis"],["tryp","Trypanosomiasis"],["schisto","Schistosomiasis"]]), cols:[{k:"n", l:"Number of cases"}]},
-  {t:"number", id:"p1_hiv", label:"HIV prevalence", unit:"%", step:"any", opt:1}
+  {t:"single", id:"p1_auth", label:"Managing authority", hint:"Who runs the facility day to day?", options:opts([["gov","Government, public"],["govnp","Government, non-public (e.g. military)"],["pfp","Private, for-profit"],["pnp","Private, non-profit"],["oth","Other",{spec:"Specify"}]])},
+  {t:"single", id:"p1_owner", label:"Ownership", hint:"Who owns the buildings and the land? This can differ from the managing authority.", options:opts([["gov","Government (national, regional or local)"],["faith","Faith-based organisation (church, mission)"],["ngo","Non-governmental organisation (NGO)"],["priv","Private owner or company"],["comm","Community"],["oth","Other",{spec:"Specify"}]])},
+  {t:"number", id:"p1_built", label:"Year of construction of the facility", narrow:1, ph:"e.g. 1998", hint:"Year in which the main building was built; an estimate is fine. Major extensions can be noted below."},
+  {t:"text", id:"p1_built_note", label:"Extensions or major renovations", hint:"e.g. new maternity wing 2015", opt:1}
  ]},
-{id:"q7", part:"p1", no:7, sec:"General details of the health facility", title:"Patients", help:"Number of patients in the last 6 months, by age group.",
+{id:"q4", part:"p1", no:4, sec:"Basic epidemiology of the health region", title:"Health region and population", help:`${REGION_DEF} ${CATCH_DEF}`,
+ fields:[
+  {t:"text", id:"p1_hregion", label:"Name of the health region / district in which the facility is located (if known)", hint:"This name is used in the following questions."},
+  {t:"single", id:"p1_pop_basis", label:"The population figures below refer to", hint:"Please give the population of the catchment area. Only if this is not known, give the population of the health region / district.", options:[{v:"catch", l:"the catchment area of the facility"},{v:"region", l:"the health region / district (catchment area not known)"}]},
+  {t:"row", fields:[
+   {t:"number", id:"p1_pop", label:"Total population"},{t:"number", id:"p1_pop_u5", label:"Population under 5 years"},
+   {t:"number", id:"p1_pop_514", label:"Population 5–14 years"}]},
+  {t:"row", fields:[
+   {t:"text", id:"p1_pop_src", label:"Source of these figures", hint:"e.g. national census, DHIS2, district health office, own estimate"},
+   {t:"number", id:"p1_pop_year", label:"Year of the data", ph:"e.g. 2024"}]}
+ ],
+ warn:a=>{const t=num(a.p1_pop), u=num(a.p1_pop_u5)||0, c=num(a.p1_pop_514)||0; const w=[]; if(t!=null && u+c>t) w.push("Children under 15 exceed the total population. Please check."); if((t!=null||num(a.p1_pop_u5)!=null||num(a.p1_pop_514)!=null) && !filled(a.p1_pop_basis) && !a.p1_pop_basis__na) w.push("Please state whether the population figures refer to the catchment area or to the health region / district."); return w;}},
+{id:"q5", part:"p1", no:5, title:"Number of health facilities in the health region",
+ helpFn:a=>`Count all health facilities in ${regionRef(a)}, including your own. ${regionNote(a)} Tick “Don't know” where a number is not known.`,
+ fields:[{t:"grid", id:"p1_hosp", label:"Number of facilities by type", rows:FAC_TYPES.map(f=>({k:f[0], l:f[1], s:f[2]})), cols:[{k:"n", l:"Number of"}], flag:{k:"dk", l:"Don't know"}}],
+ warn:a=>{const n=cell(a,"p1_hosp",a.p1_type,"n"); return (filled(a.p1_type) && n===0) ? [`Your own facility type is counted as 0. If your facility lies in this health region, it should be included.`] : [];}},
+{id:"q6", part:"p1", no:6, title:"Recent outbreaks in the health region",
+ helpFn:a=>`Outbreaks only: an unusual rise in cases, above what is normally seen, reported in the last 6 months in ${regionRef(a)}. Diseases that are constantly present (endemic) are not meant here. ${regionNote(a)} Enter 0 where there was no outbreak, and tick “Information not available” where you cannot find out.`,
+ fields:[
+  {t:"grid", id:"p1_outb", label:"Reported outbreak cases (last 6 months)", rows:opts([["measles","Measles"],["cholera","Cholera"],["dengue","Dengue"],["plague","Plague"],["vhf","Lassa / Ebola"],["malaria","Malaria"],["covid","SARS-CoV-2"],["leish","Leishmaniasis"],["tryp","Trypanosomiasis"],["schisto","Schistosomiasis"]]), cols:[{k:"n", l:"Number of cases"}], flag:{k:"na", l:"Information not available"}},
+  {t:"repeat", id:"p1_outb_oth", label:"Other outbreaks", opt:1, noNa:1, cols:[{k:"dis", l:"Disease", t:"text", ph:"e.g. typhoid fever, mpox, polio"},{k:"n", l:"Number of cases", t:"number"}], addLabel:"Add another disease"}
+ ]},
+{id:"q6a", part:"p1", no:6, sub:"a", title:"Endemic or prevalent diseases in the health region",
+ helpFn:a=>`The usual situation in ${regionRef(a)}, not outbreaks (these were asked in question ${QN("q6")}). Answer “Yes” if the disease is constantly present (endemic) or commonly seen (prevalent) in the region, also if it only occurs in a certain season every year. Answer “No” if it does not occur or only as rare single cases. ${regionNote(a)}`,
+ fields:[
+  ...[["measles","Measles"],["cholera","Cholera"],["dengue","Dengue"],["plague","Plague"],["vhf","Lassa / Ebola"],["malaria","Malaria"],["covid","SARS-CoV-2"],["leish","Leishmaniasis"],["tryp","Trypanosomiasis"],["schisto","Schistosomiasis"]].map(([k,l])=>({t:"yn", id:"p1_end_"+k, label:l, ex:l+" – endemic or prevalent"})),
+  {t:"text", id:"p1_end_oth", label:"Other endemic or prevalent diseases", opt:1, ph:"e.g. tuberculosis, typhoid fever, lymphatic filariasis"},
+  {t:"number", id:"p1_hiv", label:"HIV prevalence", hint:"Share of the population in the region living with HIV; use the figure for adults (15–49 years) if you have it.", unit:"%", step:"any", opt:1}
+ ]},
+{id:"q7", part:"p1", no:7, sec:"General details of the health facility", title:"Patients", help:"Number of patients in the last 6 months, by age group. Deliveries are asked twice: the number in the last 6 months by type, and the average per day over the last 3 weeks.",
  fields:[
   {t:"grid", id:"p1_pat", label:"General", rows:[{k:"adm", l:"Total hospital admissions"},{k:"o2", l:"Patients needing oxygen"}], cols:AG4.map(c=>({k:c[0], l:c[1]})), live:1},
   {t:"grid", id:"p1_icu", label:"Intensive care unit", rows:[{k:"adm", l:"Patients admitted to intensive care units"}], cols:AG4.map(c=>({k:c[0], l:c[1]})), live:1},
-  {t:"number", id:"p1_los", label:"Average length of stay", unit:"days", step:"any", narrow:1},
+  {t:"number", id:"p1_los", label:"Average length of stay over the last month (estimated)", unit:"days", step:"any", narrow:1},
   {t:"grid", id:"p1_surg", label:"Surgery", rows:[{k:"ga", l:"General anaesthesia"},{k:"sa", l:"Spinal anaesthesia"}], cols:AG4.map(c=>({k:c[0], l:c[1]})), opt:1},
-  {t:"grid", id:"p1_deliv", label:"Deliveries", rows:[{k:"n", l:"Number of deliveries"}], cols:[{k:"norm", l:"Normal"},{k:"cs", l:"Caesarean section"},{k:"instr", l:"Instrumental"}], opt:1}
+  {t:"grid", id:"p1_deliv", label:"Deliveries in the last 6 months", rows:[{k:"n", l:"Number of deliveries"}], cols:[{k:"norm", l:"Normal"},{k:"cs", l:"Caesarean section"},{k:"instr", l:"Instrumental"}], opt:1},
+  {t:"number", id:"p1_deliv_d", label:"Deliveries per day in this facility (average over the last 3 weeks)", unit:"per day", step:"any", narrow:1, hint:"Only deliveries in the assessed facility. Count the deliveries of the last 21 days and divide by 21; decimals are possible, e.g. 2.5."}
  ],
- warn:a=>{const w=[]; for(const [k,l] of AG4){const adm=cell(a,"p1_pat","adm",k); const o2=cell(a,"p1_pat","o2",k); const icu=cell(a,"p1_icu","adm",k); if(adm!=null&&o2!=null&&o2>adm) w.push(`${l}: patients needing oxygen (${o2}) exceed total admissions (${adm}).`); if(adm!=null&&icu!=null&&icu>adm) w.push(`${l}: ICU admissions (${icu}) exceed total admissions (${adm}).`);} const dl=["norm","cs","instr"].reduce((t,k)=>t+(cell(a,"p1_deliv","n",k)||0),0), dy=num(a.p1_deliv_y); if(dy!=null&&dl>0&&dl*2>dy) w.push(`${fmt(dl)} deliveries in 6 months in this facility is more than the ${fmt(dy)} deliveries per year estimated for the whole health region in question ${QN("q4")}.`); return w;}},
+ warn:a=>{const w=[]; { const d=num(a.p1_deliv_d); const parts=["norm","cs","instr"].map(k=>cell(a,"p1_deliv","n",k)); if (d!=null && d>0 && parts.some(x=>x!=null)) { const six=parts.reduce((x,y)=>x+(y||0),0); const exp=d*182; if (six>0 && (exp>six*2 || exp<six/2)) w.push(`${fmt(d,1)} deliveries per day would be about ${fmt(Math.round(exp))} in 6 months, but ${fmt(six)} deliveries are entered for the last 6 months. Please check both figures.`); } } for(const [k,l] of AG4){const adm=cell(a,"p1_pat","adm",k); const o2=cell(a,"p1_pat","o2",k); const icu=cell(a,"p1_icu","adm",k); if(adm!=null&&o2!=null&&o2>adm) w.push(`${l}: patients needing oxygen (${o2}) exceed total admissions (${adm}).`); if(adm!=null&&icu!=null&&icu>adm) w.push(`${l}: ICU admissions (${icu}) exceed total admissions (${adm}).`);} return w;}},
 {id:"q8", part:"p1", no:8, title:"Blood bank",
  fields:[
   {t:"yn", id:"p1_bb", label:"Existence of a blood bank"},
@@ -478,11 +573,22 @@ const STEPS = [
   {t:"row", when:a=>!a.p1_24h, fields:[{t:"time", id:"p1_open", label:"From"},{t:"time", id:"p1_close", label:"Until"}]}
  ],
  warn:a=>{ if(a.p1_24h) return []; const w=[]; if(filled(a.p1_open)&&filled(a.p1_close)&&a.p1_open===a.p1_close) w.push("Opening and closing time are the same. If the facility is open around the clock, tick “Open 24 hours a day”."); if(filled(a.p1_open)!==filled(a.p1_close)) w.push("Only one of the two times is filled in."); return w; }},
-{id:"q13", part:"p1", no:13, title:"Water",
+{id:"q13", part:"p1", no:13, title:"Water supply",
  fields:[
   {t:"yn", id:"p1_water", label:"Access to running water"},
-  {t:"text", id:"p1_wsrc", label:"Water source of the facility", hint:"e.g. river, well, municipal supply"},
-  {t:"textarea", id:"p1_wqual", label:"Water quality", hint:"Is there any pollution? If yes, what kind?", opt:1}
+  {t:"single", id:"p1_wavail", label:"Water availability", hint:"How reliably is water available at the facility?", options:opts([["cont","Continuously (24 hours a day, all year)"],["hours","Every day, but only for some hours"],["notdaily","Not every day"],["season","Shortages in some seasons (e.g. dry season)"],["none","No water supply at the facility"],["oth","Other",{spec:"Describe"}]])},
+  {t:"text", id:"p1_wsrc", label:"Water source of the facility", hint:"e.g. river, well, borehole, municipal supply, rainwater tank"},
+  {t:"textarea", id:"p1_wqual", label:"Water quality", hint:"Quality = is the water safe to drink and to use for patient care? Describe what you know: clear or cloudy, smell or taste, known contamination (e.g. faecal, chemical, salty), whether it is tested, and whether it is treated before use (e.g. chlorination, filtration, boiling).", opt:1},
+  funcField("p1_wfunc", "Functionality of the water supply of the facility")
+ ]},
+{id:"q13a", part:"p1", no:13, sub:"a", title:"Water on a ward and at a nursing station", help:"Choose at least one ward with its nursing station, look at it yourself if possible, and answer for this ward. Further wards can be described in the last field.",
+ fields:[
+  {t:"text", id:"p1_ww_ward", label:"Which ward and nursing station did you choose?", hint:"e.g. paediatric general ward"},
+  {t:"multi", id:"p1_ww_pat", label:"Running water available for patients on this ward", hint:"Multiple selection possible", options:[{v:"none", l:"No running water for patients", excl:1},{v:"sink", l:"Sink"},{v:"shower", l:"Shower"},{v:"toilet", l:"Toilet (flushing)"}]},
+  funcField("p1_ww_patfunc", "Functionality of the running water for patients"),
+  {t:"multi", id:"p1_ww_hw", label:"Hand washing facility for nurses at the nursing station", hint:"Tick everything that is present and working.", options:[{v:"none", l:"No hand washing facility", excl:1},{v:"sink", l:"Functioning sink"},{v:"faucet", l:"Functioning faucets (taps)"},{v:"soap", l:"Soap available"},{v:"alt", l:"Alternative (e.g. bucket with tap, alcohol hand rub)", spec:"Which?"}]},
+  funcField("p1_ww_hwfunc", "Functionality of the hand washing facility for nurses"),
+  {t:"textarea", id:"p1_ww_more", label:"Other wards / remarks", opt:1}
  ]},
 {id:"q14", part:"p1", no:14, title:"Sterilisation",
  fields:[
@@ -491,13 +597,47 @@ const STEPS = [
  ]},
 {id:"q15", part:"p1", no:15, title:"Laundry process",
  fields:[{t:"multi", id:"p1_laun_en", label:"Energy source", options:[{v:"el", l:"Powered by electricity"},{v:"fuel", l:"Powered by fuel", spec:"Which fuel? e.g. gas, wood"},{v:"manual", l:"Manual (no energy source)", added:1}]}]},
-{id:"q16", part:"p1", no:16, title:"Temperature control",
+{id:"q16", part:"p1", no:16, title:"Temperature control in the facility",
  fields:[
   {t:"multi", id:"p1_temp", label:"Temperature controlling devices", options:[{v:"none", l:"No special temperature control devices", excl:1},{v:"vent", l:"Air ventilators"},{v:"ac", l:"Air conditioning system"}]},
   {t:"number", id:"p1_tmax", label:"Maximum tolerable room temperature", unit:"°C", step:"any", narrow:1},
   {t:"textarea", id:"p1_temp_more", label:"More information", hint:"Short description of the temperature control.", opt:1}
  ]},
-{id:"q17", part:"p1", no:17, title:"Staffing",
+{id:"q16a", part:"p1", no:16, sub:"a", sec:"Facility infrastructure", title:"Waiting area of the outpatient department (OPD)",
+ fields:[
+  {t:"yn", id:"p1_opd_exists", label:"Is there a waiting area for outpatients?"},
+  {t:"row", fields:[{t:"number", id:"p1_opd_m2", label:"Size (estimated)", unit:"m²", step:"any"},{t:"number", id:"p1_opd_seats", label:"Seats on benches or chairs"}]},
+  {t:"single", id:"p1_opd_bench", label:"Benches or seats", options:[{v:"enough", l:"Enough for most waiting patients"},{v:"few", l:"Too few: many patients stand or sit on the ground"},{v:"none", l:"None"}]},
+  {t:"single", id:"p1_opd_shade", label:"Shading and shelter (heat, rain)", options:[{v:"both", l:"Protected from sun and rain"},{v:"sun", l:"Protected from sun only"},{v:"part", l:"Only part of the waiting patients are protected"},{v:"none", l:"No protection"}]},
+  {t:"single", id:"p1_opd_toilet", label:"Access to toilets for waiting patients", options:[{v:"near", l:"Yes, close to the waiting area and usable"},{v:"far", l:"Yes, but far away or in poor condition"},{v:"none", l:"No"}]},
+  funcField("p1_opd_func", "Functionality of the OPD waiting area")
+ ]},
+{id:"q16b", part:"p1", no:16, sub:"b", title:"Hospital kitchen, guardian shelter and food supply",
+ fields:[
+  {t:"yn", id:"p1_kit", label:"Is there a hospital kitchen?"},
+  {t:"multi", id:"p1_kit_for", label:"Who is the kitchen used for?", when:a=>a.p1_kit==="yes", depNote:"Shown because a kitchen exists", options:[{v:"pat", l:"Meals for patients are prepared by the facility"},{v:"guard", l:"Guardians cook there for their patients"},{v:"staff", l:"Meals for staff"}]},
+  funcField("p1_kit_func", "Functionality of the hospital kitchen", {when:a=>a.p1_kit==="yes"}),
+  {t:"yn", id:"p1_gsh", label:"Is there a guardian shelter?", hint:"A place where relatives who care for patients can stay, sleep or cook."},
+  funcField("p1_gsh_func", "Functionality of the guardian shelter", {when:a=>a.p1_gsh==="yes"}),
+  {t:"single", id:"p1_food", label:"Food supply for patients", options:opts([["fac","Provided by the facility"],["guard","Brought or cooked by guardians / family"],["mixed","Both"],["none","No regular food supply"],["oth","Other",{spec:"Describe"}]])},
+  funcField("p1_food_func", "Functionality of the food supply for patients"),
+  {t:"textarea", id:"p1_kit_more", label:"More information", opt:1}
+ ]},
+{id:"q16c", part:"p1", no:16, sub:"c", title:"Waste disposal",
+ fields:[
+  {t:"multi", id:"p1_waste", label:"How is waste disposed of?", hint:"Multiple selection possible", options:[{v:"incin", l:"Incinerator"},{v:"burn", l:"Open burning (pit or drum)"},{v:"pit", l:"Burial pit / placenta pit"},{v:"muni", l:"Collected by the municipality or a company"},{v:"dump", l:"Open dumping on or near the campus"},{v:"oth", l:"Other", spec:"Describe"}]},
+  {t:"yn", id:"p1_waste_seg", label:"Is medical waste separated from general waste?", hint:"e.g. sharps boxes, colour-coded bins"},
+  funcField("p1_waste_func", "Functionality of the waste disposal"),
+  {t:"textarea", id:"p1_waste_more", label:"More information", opt:1}
+ ]},
+{id:"q16d", part:"p1", no:16, sub:"d", title:"Cleanliness", help:"Your overall impression on a scale from 1 (very dirty) to 5 (very clean).",
+ fields:[
+  {t:"single", id:"p1_clean_campus", label:"Overall cleanliness of the hospital campus", options:CLEAN5},
+  {t:"text", id:"p1_clean_ward", label:"Which ward did you choose?", hint:"e.g. the ward chosen in question {q13a}"},
+  {t:"single", id:"p1_clean_wardv", label:"Cleanliness of the selected ward", options:CLEAN5},
+  {t:"textarea", id:"p1_clean_more", label:"Remarks", opt:1}
+ ]},
+{id:"q17", part:"p1", no:17, sec:"Staff", title:"Staffing",
  fields:[
   {t:"grid", id:"p1_staff_c", label:"Clinical staff", rows:opts([["nurse","Nurses"],["hca","Health care assistants"],["doc","Doctors"],["co","Clinical officers"]]), cols:[{k:"n", l:"Number of"}]},
   {t:"grid", id:"p1_staff_n", label:"Non-clinical staff", rows:[{k:"bio", l:"Logisticians, biomedical technicians"},{k:"wash", l:"WASH (water, sanitation, hygiene)"},{k:"pharm", l:"Pharmacy"},{k:"lab", l:"Laboratory"},{k:"adm", l:"Administration"},{k:"oth", l:"Others", s:"e.g. students, in training"}], cols:[{k:"n", l:"Number of"}]},
@@ -537,12 +677,14 @@ const STEPS = [
  fields:[
   {t:"number", id:"p2_grid_kwh", label:"Amount of purchased electricity per year", unit:"kWh", hint:"Found on the electricity bill", narrow:1},
   costField("p2_grid_cost"),
+  {t:"photos", dev:"ElectricityBill", label:"Photo of the last electricity bill", hint:"Take or choose a photo of the last electricity bill.", tick:"p2_grid_photo"},
   {t:"check", id:"p2_grid_photo", label:"Photo of the last electricity bill taken", opt:1}
  ]},
-{id:"q24", part:"p2", no:24, sec:"Details – Fuel-based generator", title:"Generators – technical details", when:eT("gen"), skipWhy:"Generator not selected (Q{q18}/{q19})", help:"Fill in one row per generator, or send photos of the technical type plates (normally found on the generator itself).",
+{id:"q24", part:"p2", no:24, sec:"Details – Fuel-based generator", title:"Generators – technical details", when:eT("gen"), skipWhy:"Generator not selected (Q{q18}/{q19})", help:"Fill in one row per generator. The values are on the technical type plate, normally found on the generator itself; you can add a photo of each plate below the table.",
  fields:[
   {t:"repeat", id:"p2_gens", label:"Generators", min:1, cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"rated", l:"Rated power", t:"number", wmax:5000, wmsg:"More than 5,000 kW (kVA) is unusual for a facility generator. Please check the unit."},{k:"standby", l:"Standby power", t:"number", wmax:5000, wmsg:"More than 5,000 kW (kVA) is unusual for a facility generator. Please check the unit."},{k:"unit", l:"Unit", t:"select", o:["kW","kVA"]},{k:"age", l:"Age (years)", t:"number", max:100, wmax:40, wmsg:"An age above 40 years is unusual. Please check (age in years)."}], addLabel:"Add generator", live:1},
   {t:"computed", fn:a=>{const g=(a.p2_gens||[]); let kw=0, kva=0; g.forEach(r=>{const v=num(r.rated); if(v!=null){ if((r.unit||"kW")==="kVA") kva+=v; else kw+=v; }}); const n=g.filter(r=>r&&Object.values(r).some(filled)).length; return n?`Installed rated power: <b>${fmt(kw,1)} kW</b>${kva?` + <b>${fmt(kva,1)} kVA</b>`:""} across ${n} generator(s).`:"";}},
+  {t:"photos", dev:"Generator", label:"Photos of the generator type plates", hint:PLATE_HELP.replace("to fill in the fields below. Always check the fields afterwards.", "to fill in the empty fields of this generator in the table above. Always check the table afterwards."), rowsOf:"p2_gens", ocr:"gen", tick:"p2_gen_photo"},
   {t:"check", id:"p2_gen_photo", label:"Photos of the generators and type plates taken", opt:1}
  ],
  warn:a=>{const w=[]; (Array.isArray(a.p2_gens)?a.p2_gens:[]).forEach((r,i)=>{ if((filled(r.rated)||filled(r.standby)) && !filled(r.unit)) w.push(`Generator ${i+1}: please select the unit (kW or kVA). Without a unit, kW is assumed.`); }); return w;}},
@@ -558,27 +700,31 @@ const STEPS = [
  fields:[{t:"multi", id:"p2_gen_prob", label:"Problems", hint:"Multiple selection possible", options:problems([["fuel","No reliable fuel supply"]])}]},
 {id:"q28", part:"p2", no:28, sec:"Details – Solar (PV)", title:"Solar modules – technical details", when:eT("solar"), skipWhy:"Solar not selected (Q{q18}/{q19})", help:"The technical type plate is probably on the back of a module.",
  fields:[
+  {t:"photos", dev:"SolarPanel", label:"Photo of the type plate of a solar module", hint:PLATE_HELP, ocr:"solar", into:{man:"p2_sol_man", mod:"p2_sol_mod", w:"p2_sol_wp"}, tick:"p2_sol_photo"},
   {t:"row", fields:[{t:"text", id:"p2_sol_man", label:"Manufacturer"},{t:"text", id:"p2_sol_mod", label:"Model name of solar modules"}]},
   {t:"row", label:"Dimensions of one module", fields:[{t:"number", id:"p2_sol_w", label:"Width", unit:"m", step:"any"},{t:"number", id:"p2_sol_len", label:"Length", unit:"m", step:"any"}]},
   {t:"row", fields:[{t:"number", id:"p2_sol_wp", label:"Rated power of one module", unit:"W", hint:"On the technical type plate"},{t:"number", id:"p2_sol_n", label:"Number of modules"},{t:"number", id:"p2_sol_age", label:"Age of the system", unit:"years", step:"any"}]},
   {t:"row", fields:[{t:"number", id:"p2_sol_tilt", label:"Angle of attack to the ground (tilt)", unit:"°", step:"any"},{t:"select", id:"p2_sol_or", label:"Orientation", o:["North","North-east","East","South-east","South","South-west","West","North-west","Mixed / several"]}]},
+  {t:"repeat", cards:1, id:"p2_sol_more", dev:"SolarPanel", ocr:"solar", ocrMap:{man:"man", mod:"mod", w:"wp"}, label:"Further solar systems or module types", hint:"Only if the facility has modules of a different type or a second, separate solar system.", opt:1, noNa:1, cardLabel:"Solar system", addLabel:"Add another solar system / module type", cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"wp", l:"Rated power of one module (W)", t:"number"},{k:"n", l:"Number of modules", t:"number", int:1},{k:"age", l:"Age (years)", t:"number", max:100, wmax:40, wmsg:"An age above 40 years is unusual. Please check (age in years)."}]},
   {t:"computed", fn:a=>{const w=num(a.p2_sol_wp), n=num(a.p2_sol_n), wi=num(a.p2_sol_w), l=num(a.p2_sol_len); const parts=[]; if(w!=null&&n!=null) parts.push(`Installed peak power: <b>${fmt(w*n/1000,2)} kWp</b>`); if(wi!=null&&l!=null&&n!=null) parts.push(`module area: <b>${fmt(wi*l*n,1)} m²</b>`); return parts.join(" · ");}}
  ]},
 {id:"q29", part:"p2", no:29, title:"Solar – running costs per year", when:eT("solar"), skipWhy:"Solar not selected (Q{q18}/{q19})",
  fields:[costField("p2_sol_cost"),{t:"check", id:"p2_sol_photo", label:"Photos of the solar modules and the type plate taken", opt:1}]},
 {id:"q30", part:"p2", no:30, title:"Solar – problems in the last 6 months", when:eT("solar"), skipWhy:"Solar not selected (Q{q18}/{q19})",
  fields:[{t:"multi", id:"p2_sol_prob", label:"Problems", hint:"Multiple selection possible", options:problems()}]},
-{id:"q32", part:"p2", no:32, sec:"Details – Battery storage", title:"Battery – technical details", when:eT("batt"), skipWhy:"Battery not selected (Q{q18}/{q19})",
+{id:"q32", part:"p2", no:32, sec:"Details – Battery storage", title:"Battery – technical details", when:eT("batt"), skipWhy:"Battery not selected (Q{q18}/{q19})", help:"Describe the main battery storage first. Further batteries can be added at the bottom of the page.",
  fields:[
+  {t:"photos", dev:"Battery", label:"Photo of the battery’s identification / data plate", hint:PLATE_HELP, ocr:"batt", into:{man:"p2_bat_man", mod:"p2_bat_mod", ah:"p2_bat_ah", v:"p2_bat_v", kw:"p2_bat_kw"}, tick:"p2_bat_photo"},
   {t:"row", fields:[{t:"text", id:"p2_bat_man", label:"Manufacturer"},{t:"text", id:"p2_bat_mod", label:"Model name"},{t:"number", id:"p2_bat_age", label:"Age of the battery", unit:"years", step:"any"}]},
   {t:"row", fields:[{t:"number", id:"p2_bat_ah", label:"Capacity", unit:"Ah", step:"any"},{t:"number", id:"p2_bat_v", label:"Nominal voltage", unit:"V", step:"any", opt:1, hint:"Added: needed to convert Ah to kWh"},{t:"number", id:"p2_bat_kw", label:"Nominal power", unit:"kW", step:"any"}]},
   {t:"single", id:"p2_bat_type", label:"Battery type", options:[{v:"pb", l:"Lead acid"},{v:"li", l:"Lithium-ion"},{v:"oth", l:"Other", spec:"Specify"}]},
   {t:"number", id:"p2_bat_h", label:"Possible bridging time period", unit:"hours", step:"any", narrow:1},
-  {t:"computed", fn:a=>{const ah=num(a.p2_bat_ah), v=num(a.p2_bat_v); return (ah!=null&&v!=null)?`Nominal energy: <b>${fmt(ah*v/1000,1)} kWh</b>`:"";}}
+  {t:"computed", fn:a=>{const ah=num(a.p2_bat_ah), v=num(a.p2_bat_v); return (ah!=null&&v!=null)?`Nominal energy: <b>${fmt(ah*v/1000,1)} kWh</b>`:"";}},
+  {t:"repeat", cards:1, id:"p2_bat_more", dev:"Battery", ocr:"batt", ocrMap:{man:"man", mod:"mod", ah:"ah", v:"v", kw:"kw"}, label:"Further batteries", opt:1, noNa:1, cardLabel:"Battery", addLabel:"Add another battery", cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"age", l:"Age (years)", t:"number", max:100, wmax:40, wmsg:"An age above 40 years is unusual. Please check (age in years)."},{k:"ah", l:"Capacity (Ah)", t:"number"},{k:"v", l:"Nominal voltage (V)", t:"number"},{k:"kw", l:"Nominal power (kW)", t:"number"},{k:"type", l:"Battery type", t:"select", o:["Lead acid","Lithium-ion","Other"]},{k:"h", l:"Bridging time (hours)", t:"number"}]}
  ]},
 {id:"q33", part:"p2", no:33, title:"Battery replacement", when:eT("batt"), skipWhy:"Battery not selected (Q{q18}/{q19})",
  fields:[
-  {t:"number", id:"p2_bat_since", label:"Since when are batteries used?", unit:"year", hint:"e.g. first system installed in 2015", narrow:1},
+  {t:"number", id:"p2_bat_since", label:"Since when are batteries used? (year)", hint:"e.g. first system installed in 2015", narrow:1},
   {t:"single", id:"p2_bat_count", label:"How many batteries have been used since then?", options:[{v:"1", l:"Still the first one"},{v:"2", l:"Two"},{v:"more", l:"More", spec:"How many?"}]},
   {t:"multi", id:"p2_bat_why", label:"Reasons for battery exchanges", when:a=>a.p2_bat_count==="2"||a.p2_bat_count==="more", depNote:"Shown because batteries have been exchanged", options:[{v:"eol", l:"End of lifetime"},{v:"leak", l:"Leakage of chemicals"},{v:"oth", l:"Other", spec:"Specify"}]}
  ],
@@ -589,10 +735,12 @@ const STEPS = [
  fields:[{t:"multi", id:"p2_bat_prob", label:"Problems", hint:"Multiple selection possible", options:[{v:"noprob", l:"No problems in the last 6 months", excl:1},{v:"leak", l:"Leakage of chemicals"}, ...opts([["spare","No spare parts"],["funds","No funds for maintenance"],["train","No training to use or to repair"],["other","Others",{spec:"Specify"}]])]}]},
 {id:"q36", part:"p2", no:36, sec:"Details – Wind turbine", title:"Wind turbine – technical details", when:eT("wind"), skipWhy:"Wind turbine not selected (Q{q18}/{q19})", help:"The technical datasheet is probably in the documents delivered with the wind turbine.",
  fields:[
+  {t:"photos", dev:"WindTurbine", label:"Photo of the type plate or datasheet of the wind turbine", hint:PLATE_HELP, ocr:"power", into:{man:"p2_wi_man", mod:"p2_wi_mod", kw:"p2_wi_kw"}, tick:"p2_wi_photo"},
   {t:"row", fields:[{t:"text", id:"p2_wi_man", label:"Manufacturer"},{t:"text", id:"p2_wi_mod", label:"Model name of wind turbine"}]},
   {t:"row", fields:[{t:"number", id:"p2_wi_age", label:"Age of the system", unit:"years", step:"any"},{t:"number", id:"p2_wi_kw", label:"Rated power", unit:"kW", step:"any"}]},
   {t:"row", fields:[{t:"text", id:"p2_wi_or", label:"Orientation (cardinal direction)", hint:"e.g. east, south-east"},{t:"select", id:"p2_wi_axis", label:"Rotational axis", o:["Horizontal","Vertical"]}]},
   {t:"row", label:"Dimensions", fields:[{t:"number", id:"p2_wi_hub", label:"Hub height", unit:"m", step:"any"},{t:"number", id:"p2_wi_blade", label:"Blade length", unit:"m", step:"any"}]},
+  {t:"repeat", cards:1, id:"p2_wi_more", dev:"WindTurbine", ocr:"power", ocrMap:{man:"man", mod:"mod", kw:"kw"}, label:"Further wind turbines", opt:1, noNa:1, cardLabel:"Wind turbine", addLabel:"Add another wind turbine", cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"kw", l:"Rated power (kW)", t:"number"},{k:"age", l:"Age (years)", t:"number", max:100}]},
   {t:"check", id:"p2_wi_photo", label:"Photos of the wind turbine and the datasheet taken", opt:1}
  ]},
 {id:"q37", part:"p2", no:37, title:"Wind turbine – running costs per year", when:eT("wind"), skipWhy:"Wind turbine not selected (Q{q18}/{q19})", fields:[costField("p2_wi_cost")]},
@@ -605,8 +753,10 @@ const STEPS = [
  ]},
 {id:"q40", part:"p2", no:40, title:"Water turbine – technical details", when:eT("water"), skipWhy:"Water turbine not selected (Q{q18}/{q19})",
  fields:[
+  {t:"photos", dev:"WaterTurbine", label:"Photo of the type plate or datasheet of the water turbine", hint:PLATE_HELP, ocr:"power", into:{man:"p2_wa_man", mod:"p2_wa_mod", kw:"p2_wa_kw"}, tick:"p2_wa_photo"},
   {t:"row", fields:[{t:"text", id:"p2_wa_man", label:"Manufacturer"},{t:"text", id:"p2_wa_mod", label:"Model name of water turbine"}]},
   {t:"row", fields:[{t:"number", id:"p2_wa_age", label:"Age of the system", unit:"years", step:"any"},{t:"number", id:"p2_wa_kw", label:"Installed capacity", unit:"kW", step:"any"}]},
+  {t:"repeat", cards:1, id:"p2_wa_more", dev:"WaterTurbine", ocr:"power", ocrMap:{man:"man", mod:"mod", kw:"kw"}, label:"Further water turbines", opt:1, noNa:1, cardLabel:"Water turbine", addLabel:"Add another water turbine", cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"kw", l:"Installed capacity (kW)", t:"number"},{k:"age", l:"Age (years)", t:"number", max:100}]},
   {t:"check", id:"p2_wa_photo", label:"Photos of the water turbine and the datasheets taken", opt:1}
  ]},
 {id:"q41", part:"p2", no:41, title:"Water turbine – running costs per year", when:eT("water"), skipWhy:"Water turbine not selected (Q{q18}/{q19})", fields:[costField("p2_wa_cost")]},
@@ -711,9 +861,11 @@ const STEPS = [
  fields:[{t:"textarea", id:"p3_conc_prob", label:"Problems", hint:"e.g. no qualified maintenance staff, waiting period for spare parts and/or restocking"}]},
 {id:"q64", part:"p3", no:64, sec:"Details – On-site oxygen plant (PSA)", title:"Oxygen plant – technical details", when:oT("psa"), skipWhy:"Oxygen plant not selected (Q{q53}/{q54})", help:"Found on the technical type plate.",
  fields:[
+  {t:"photos", dev:"OxygenPlant", label:"Photo of the type plate of the oxygen plant", hint:PLATE_HELP, ocr:"power", into:{man:"p3_psa_man", mod:"p3_psa_mod", w:"p3_psa_w"}},
   {t:"row", fields:[{t:"text", id:"p3_psa_man", label:"Manufacturer"},{t:"text", id:"p3_psa_mod", label:"Model name"}]},
   {t:"row", fields:[{t:"number", id:"p3_psa_w", label:"Rated power", unit:"W"},{t:"number", id:"p3_psa_age", label:"Age of the system", unit:"years", step:"any"}]},
-  {t:"row", label:"Maximum production capacity", fields:[{t:"number", id:"p3_psa_cap", label:"Capacity", step:"any"},{t:"text", id:"p3_psa_capu", label:"Unit", list:["L/hr","L/min","m³/hr","Nm³/hr"], ph:"L/hr"}]}
+  {t:"row", label:"Maximum production capacity", fields:[{t:"number", id:"p3_psa_cap", label:"Capacity", step:"any"},{t:"text", id:"p3_psa_capu", label:"Unit", list:["L/hr","L/min","m³/hr","Nm³/hr"], ph:"L/hr"}]},
+  {t:"repeat", cards:1, id:"p3_psa_more", dev:"OxygenPlant", ocr:"power", ocrMap:{man:"man", mod:"mod", w:"w"}, label:"Further oxygen plants", opt:1, noNa:1, cardLabel:"Oxygen plant", addLabel:"Add another oxygen plant", cols:[{k:"man", l:"Manufacturer", t:"text"},{k:"mod", l:"Model name", t:"text"},{k:"w", l:"Rated power (W)", t:"number"},{k:"age", l:"Age (years)", t:"number", max:100},{k:"cap", l:"Maximum production capacity", t:"number"},{k:"capu", l:"Unit of capacity", t:"select", o:["L/hr","L/min","m³/hr","Nm³/hr"]}]}
  ]},
 {id:"q65", part:"p3", no:65, title:"Oxygen plant – more information", when:oT("psa"), skipWhy:"Oxygen plant not selected (Q{q53}/{q54})",
  fields:[
@@ -765,10 +917,13 @@ const STEPS = [
  warn:a=>{const w=[]; ["light","o2","med","cold","oth"].forEach(k=>(Array.isArray(a["p5_"+k])?a["p5_"+k]:[]).forEach((r,i)=>{ if(filled(r.n)!==filled(r.w) && (filled(r.n)||filled(r.w))) w.push(`${({light:"Light",o2:"Equipment for oxygen supply",med:"Other medical equipment",cold:"Cold chain",oth:"Others"})[k]}, row ${i+1}: number of devices and power per device are both needed to calculate the installed power.`); })); if(elecNone(a) && ["light","o2","med","cold","oth"].some(k=>(a["p5_"+k]||[]).some(r=>Object.values(r).some(filled)))) w.push(`Question ${QN("q18")} says no electricity is available. Please list here only devices that exist at the facility.`); return w;}},
 
 /* ---- Finish ---- */
-{id:"docs", part:"p6", title:"Photos & documents", help:"Please send the requested photos to the survey team (see the contact on the last page), quoting your survey ID.",
+{id:"docs", part:"p6", title:"Photos & documents", help:"Add the photos here: they are sent encrypted together with your answers. Photos added on the device pages (battery, solar modules, generators …) are listed there.",
  fields:[
-  {t:"check", id:"doc_aerial", label:"Aerial photo or land development plan of the health facility", opt:1},
-  {t:"check", id:"doc_surr", label:"Photos of the health facility with the nearest surroundings", opt:1},
+  {t:"photos", dev:"AerialPhoto", label:"Aerial photo or land development plan of the health facility", hint:"Take or choose a photo, or a photo of the plan.", tick:"doc_aerial"},
+  {t:"check", id:"doc_aerial", label:"Aerial photo or plan is available", opt:1},
+  {t:"photos", dev:"Surroundings", label:"Photos of the health facility with the nearest surroundings", hint:"Take or choose one or more photos.", tick:"doc_surr"},
+  {t:"check", id:"doc_surr", label:"Photos of the facility and its surroundings are available", opt:1},
+  {t:"computed", fn:a=>{ const n=(cur().photos||[]).length; return n?`<b>${n}</b> photo(s) are stored in this survey, <b>${(cur().photos||[]).filter(p=>!p.up).length}</b> of them not sent yet. They are sent when you submit.`:""; }},
   {t:"computed", fn:a=>{const L=[]; const t=elecTech(a); const ck=(id,l)=>L.push(`<div>${a[id]?"✓":"○"} ${esc(l)} <span class="muted small">${a[id]?"":"(not yet ticked)"}</span></div>`); if(t.has("grid")) ck("p2_grid_photo",`Last electricity bill (Q${QN("q22")})`); if(t.has("gen")) ck("p2_gen_photo",`Generators and type plates (Q${QN("q24")})`); if(t.has("solar")) ck("p2_sol_photo",`Solar modules and type plate (Q${QN("q29")})`); if(t.has("batt")) ck("p2_bat_photo",`Battery storage and datasheets (Q${QN("q34")})`); if(t.has("wind")) ck("p2_wi_photo",`Wind turbine and datasheet (Q${QN("q36")})`); if(t.has("water")) ck("p2_wa_photo",`Water turbine and datasheets (Q${QN("q40")})`); return L.length?`<b>Photos requested in Part 2</b>${L.join("")}`:"";}}
  ]},
 {id:"review", part:"p6", title:"Review & submit", custom:"review"}
@@ -782,12 +937,13 @@ const STEPS = [
 const RENUMBER = true;
 /* s.xno = number of the question in the original Excel questionnaire (O2Electricity_Assessment_V02).
    Used for everything internal: export, codebook, dashboard, Excel export. s.no = number shown to participants. */
-STEPS.forEach(s => { if (s.no) s.xno = s.no; });
-if (RENUMBER) { let n = 0; STEPS.forEach(s => { if (s.no) s.no = ++n; }); }
+/* pages added later carry sub:"a", "b" …: they are numbered 13a, 16a … so that the numbers of all other questions stay as they were */
+STEPS.forEach(s => { if (s.no) s.xno = s.sub ? s.no + s.sub : s.no; });
+if (RENUMBER) { let n = 0; STEPS.forEach(s => { if (s.no) s.no = s.sub ? n + s.sub : ++n; }); }
 let QN_EXCEL = false; // true while texts for the export are built
 const QN = id => { const s = STEPS.find(x => x.id===id); return s && s.no ? (QN_EXCEL ? s.xno : s.no) : "?"; };
 (function fillRefs(){
-  const f = t => typeof t==="string" ? t.replace(/\{(q\d+)\}/g, (m, id) => QN(id)) : t;
+  const f = t => typeof t==="string" ? t.replace(/\{(q\d+[a-z]?)\}/g, (m, id) => QN(id)) : t;
   const walk = fs => (fs||[]).forEach(x => { ["label","hint","depNote","collapsed"].forEach(k => { if (x[k]) x[k] = f(x[k]); }); if (x.fields) walk(x.fields); });
   STEPS.forEach(s => { s.help = f(s.help); s.skipWhy = f(s.skipWhy); walk(s.fields); });
 })();
@@ -806,7 +962,8 @@ const NUMRULES = {
   p2_br_h:{wmax:168, wmsg:"More than 7 days of bridging time is unusual. Please check (unit: hours)."},
   p3_br_h:{wmax:168, wmsg:"More than 7 days of bridging time is unusual. Please check (unit: hours)."},
   p2_bat_h:{wmax:72, wmsg:"More than 3 days of battery bridging is unusual. Please check (unit: hours)."},
-  p2_bat_since:{min:1950, max:YEAR, year:1},
+  p2_bat_since:{min:1950, max:YEAR, year:1}, p1_built:{min:1800, max:YEAR, year:1}, p1_pop_year:{min:1950, max:YEAR, year:1},
+  p1_deliv_d:{wmax:200, wmsg:"More than 200 deliveries per day is unusual. Please check: the number per day is asked."},
   p2_sol_age:AGE, p2_bat_age:AGE, p2_wi_age:AGE, p2_wa_age:AGE, p3_psa_age:AGE, p3_conc_age:AGE,
   p2_sol_tilt:{max:90},
   p2_sol_w:{wmax:3, wmsg:"Solar modules are usually 0.5–2.5 m wide or long. Please check (unit: metres)."},
@@ -819,7 +976,7 @@ const NUMRULES = {
   p1_beds:{wmax:5000, wmsg:"More than 5,000 beds is unusual. Please check."},
   p2_sol_n:{wmax:20000, wmsg:"More than 20,000 modules is unusual for a health facility. Please check."}
 };
-const REPEAT_INT = {p1_depts_other:["ad","c514","u5"], p3_fs_oth:["out","n"], p3_auto_oth:["f","nf"], p5_light:["n"], p5_o2:["n"], p5_med:["n"], p5_cold:["n"], p5_oth:["n"]};
+const REPEAT_INT = {p1_outb_oth:["n"], p1_depts_other:["ad","c514","u5"], p3_fs_oth:["out","n"], p3_auto_oth:["f","nf"], p5_light:["n"], p5_o2:["n"], p5_med:["n"], p5_cold:["n"], p5_oth:["n"]};
 (function applyNumRules(){
   const walk = fs => (fs||[]).forEach(f => {
     if (f.t==="row") { walk(f.fields); return; }
@@ -839,12 +996,12 @@ const TIMES = Array.from({length:49}, (_,i)=>`${String(Math.floor(i/2)).padStart
 const tmin = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
 
 /* ---------- state & storage ---------- */
-const APP_VERSION = "2.6";
+const APP_VERSION = "3.4";
 const KEY = "o2e-survey-v2";
 let storageOK = true;
 let S = {list:{}, cur:null, view:"home", step:"about", railOpen:false, lastSaved:null, showSkipped:false, consent:false, submit:null, demo:false, test:false};
 /* A device holds exactly one survey (S.active). Starting a new survey, or restoring a backup,
-   replaces it: the previous survey is deleted from the device (what was submitted stays with the organisers). */
+   replaces it: the previous survey is deleted from the device (what was submitted stays with the survey team). */
 const ACTIVE_KEY = KEY + "-active";
 function load(){
   try { const raw = localStorage.getItem(KEY); if (raw) S.list = JSON.parse(raw) || {}; S.active = localStorage.getItem(ACTIVE_KEY); } catch(e){ storageOK = false; }
@@ -867,10 +1024,13 @@ function sanitize(c){
   c.diary = {from: isDate(d.from) ? d.from : "", to: isDate(d.to) ? d.to : "",
     events: (Array.isArray(d.events) ? d.events : []).filter(e => e && typeof e === "object" && isDate(e.date) && CH[e.ch] && isTime(e.start) && isTime(e.end) && tmin(e.end) > tmin(e.start)).map(e => Object.assign(e, {id: e.id || uid(), reason: typeof e.reason === "string" ? e.reason : "Unknown"}))};
   c.submissions = Array.isArray(c.submissions) ? c.submissions : [];
+  c.photos = (Array.isArray(c.photos) ? c.photos : []).filter(p => p && typeof p === "object" && p.id && p.name);
+  c.log = (c.log && typeof c.log === "object" && !Array.isArray(c.log)) ? c.log : {};
+  c.usedNames = [...new Set((Array.isArray(c.usedNames) ? c.usedNames : []).filter(x => typeof x === "string").concat(c.photos.map(p => p.name)))];
   return c;
 }
 function setActive(id){
-  Object.keys(S.list).forEach(k => { if (k !== id) delete S.list[k]; else delete S.list[k].archived; }); S.active = id;
+  Object.keys(S.list).forEach(k => { if (k !== id) { dropPhotosOf(S.list[k]); delete S.list[k]; } else delete S.list[k].archived; }); S.active = id;
   try { localStorage.setItem(ACTIVE_KEY, id); } catch(e){}
 }
 /* fingerprint of the answers, to see whether anything changed since the last submission */
@@ -886,15 +1046,21 @@ const HASH_V = 2;
 function contentHash(c){ const s = JSON.stringify([canon(c.answers) ?? null, canon(c.na) ?? null, canon(c.diary) ?? null]); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h >>> 0); }
 function subState(c){
   const ok = (c.submissions||[]).filter(x => x.ok); const last = ok.length ? ok[ok.length-1].at : null;
-  const hasAnswers = Object.keys(c.answers||{}).some(k => filled(c.answers[k])) || (c.diary && c.diary.events && c.diary.events.length);
+  const hasAnswers = Object.keys(c.answers||{}).some(k => filled(c.answers[k])) || (c.diary && c.diary.events && c.diary.events.length) || (c.photos||[]).length;
   if (!last) return {state: hasAnswers ? "unsent" : "empty", last};
+  if (photosOpen(c).length) return {state:"changed", last, photos:true};   // photos that were not sent yet
+  if (fbOpen(c)) return {state:"changed", last, notes:true};               // tester notes that were not sent yet
   if (!c.subHash || c.subHashV !== HASH_V) return {state:"sent", last, unknown:true};   // submitted with an older version: changes cannot be detected
   return {state: c.subHash === contentHash(c) ? "sent" : "changed", last};
 }
 let saveT = null;
-function save(){ clearTimeout(saveT); saveT = setTimeout(saveNow, 300); }
+/* entry log: for every question the first and the latest time at which something was entered or changed */
+function logEntry(){ const c = cur(); if (!c || S.view!=="step" || !S.step) return; c.log = c.log || {}; const t = new Date().toISOString(); const L = c.log[S.step] = c.log[S.step] || {first:t}; L.last = t; }
+function save(log){ if (log !== false) logEntry(); clearTimeout(saveT); saveT = setTimeout(saveNow, 300); }
+const photosOpen = c => (c.photos||[]).filter(p => !p.up && !p.lost);
 function saveNow(){ const c = cur(); if (c) c.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(S.list)); S.lastSaved = new Date(); storageOK = true; } catch(e){ storageOK = false; } const el = document.getElementById("saveState"); if (el) el.innerHTML = saveLabel(); }
-const saveLabel = () => storageOK ? (S.lastSaved ? `Saved on this device ${S.lastSaved.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : "Answers are saved on this device") : `<span style="color:var(--bad)">This browser cannot save. Do not close the page before submitting.</span>`;
+const saveLabel = () => (navigator.onLine === false ? `<b style="color:var(--warn)">Offline</b> · ` : "") + saveLabel0();
+const saveLabel0 = () => storageOK ? (S.lastSaved ? `Saved on this device ${S.lastSaved.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}` : "Answers are saved on this device") : `<span style="color:var(--bad)">This browser cannot save. Do not close the page before submitting.</span>`;
 const cur = () => S.list[S.cur];
 function saveListOnly(){ try { localStorage.setItem(KEY, JSON.stringify(S.list)); S.lastSaved = new Date(); storageOK = true; } catch(e){ storageOK = false; } }
 const A = () => cur().answers;
@@ -908,7 +1074,7 @@ function makeCode(){
 function newAssessment(data){
   let code; do { code = makeCode(); } while (Object.values(S.list).some(x => x.code === code));
   const id = code;
-  S.list[id] = Object.assign({id, code:"O2E-"+code, created:new Date().toISOString(), updated:new Date().toISOString(), answers:{}, na:{}, diary:{from:"",to:"",events:[]}, submissions:[], consent:new Date().toISOString()}, data||{});
+  S.list[id] = Object.assign({id, code:"O2E-"+code, created:new Date().toISOString(), updated:new Date().toISOString(), answers:{}, na:{}, diary:{from:"",to:"",events:[]}, submissions:[], photos:[], log:{}, consent:new Date().toISOString()}, data||{});
   S.list[id].id = id; S.list[id].code = "O2E-"+code;
   return id;
 }
@@ -919,6 +1085,7 @@ const activeSteps = a => STEPS.filter(s => !s.when || s.when(a));
 const isNA = (s, c) => { c = c || cur(); return !s.noNA && !s.block && !s.custom && c && c.na ? (c.na[s.id] || false) : false; };
 function flatFields(fields, a){ const out=[]; (fields||[]).forEach(f=>{ if (f.when && !f.when(a)) return; if (f.t==="row") flatFields(f.fields, a).forEach(x=>out.push(x)); else out.push(f); }); return out; }
 function fieldAnswered(f, a){
+  if (f.id && a[f.id+"__na"]) return true;   // marked "information not available"
   const v = a[f.id];
   switch(f.t){
     case "multi": return Array.isArray(v) && v.length>0;
@@ -1025,13 +1192,47 @@ function choiceList(f, a, multi, options){
 }
 function gridHTML(f, a){
   const rows = f.rowsFn ? f.rowsFn(a) : f.rows; const g = a[f.id] || {};
-  let h = `<div class="tbl-wrap"><table class="g"><thead><tr><th></th>${f.cols.map(c=>`<th scope="col">${esc(c.l)}</th>`).join("")}</tr></thead><tbody>`;
-  rows.forEach(r=>{ h += `<tr><th scope="row">${esc(r.l)}${r.s?`<span class="rs">${esc(r.s)}</span>`:""}</th>${f.cols.map(c=>`<td><input type="text" ${numAttrs("int")} ${cellBad((g[r.k]||{})[c.k])?'class="bad" aria-invalid="true"':""} id="g_${f.id}_${r.k}_${c.k}" data-k="${f.id}" data-r="${r.k}" data-c="${c.k}" value="${esc((g[r.k]||{})[c.k]??"")}" aria-label="${esc(r.l+" – "+c.l)}" ${f.live?'data-live="1"':""}></td>`).join("")}</tr>`; });
+  const fl = f.flag;   // optional tick box at the end of every row ("Don't know", "Information not available")
+  let h = `<div class="tbl-wrap"><table class="g"><thead><tr><th></th>${f.cols.map(c=>`<th scope="col">${esc(c.l)}</th>`).join("")}${fl?`<th scope="col" class="flagcol">${esc(fl.l)}</th>`:""}</tr></thead><tbody>`;
+  rows.forEach(r=>{ const off = !!(fl && (g[r.k]||{})[fl.k]);
+    h += `<tr><th scope="row">${esc(r.l)}${r.s?`<span class="rs">${esc(r.s)}</span>`:""}</th>${f.cols.map(c=>`<td><input type="text" ${numAttrs("int")} ${cellBad((g[r.k]||{})[c.k])?'class="bad" aria-invalid="true"':""} id="g_${f.id}_${r.k}_${c.k}" data-k="${f.id}" data-r="${r.k}" data-c="${c.k}" value="${off?"":esc((g[r.k]||{})[c.k]??"")}" ${off?"disabled":""} aria-label="${esc(r.l+" – "+c.l)}" ${f.live?'data-live="1"':""}></td>`).join("")}${fl?`<td class="flagcol"><input type="checkbox" id="gf_${f.id}_${r.k}" data-kind="gflag" data-k="${f.id}" data-r="${r.k}" data-c="${fl.k}" ${off?"checked":""} aria-label="${esc(r.l+" – "+fl.l)}"></td>`:""}</tr>`; });
   h += `</tbody>`;
-  if (f.total){ h += `<tfoot><tr><th>Total</th>${f.cols.map(c=>{let s=0; rows.forEach(r=>{const v=num((g[r.k]||{})[c.k]); if(v!=null) s+=v;}); return `<td class="mono">${fmt(s)}</td>`;}).join("")}</tr></tfoot>`; }
+  if (f.total){ h += `<tfoot><tr><th>Total</th>${f.cols.map(c=>{let s=0; rows.forEach(r=>{const v=num((g[r.k]||{})[c.k]); if(v!=null) s+=v;}); return `<td class="mono">${fmt(s)}</td>`;}).join("")}${fl?"<td></td>":""}</tr></tfoot>`; }
   return h + `</table></div>` + (gridErrors(f, a) ? `<div class="ferr" role="alert">Only whole numbers are possible in this table (no decimals, no text).</div>` : "");
 }
+/* photo names: yyyymmdd_SurveyID_QuestionNumber_DeviceType_PhotoNumber; from the second device of a question on the device number follows the type (Battery2) */
+const photosOf = (stepId, dev, n) => (cur().photos||[]).filter(p => p.q===stepId && p.dev===dev && p.n===n).sort((x,y) => x.seq-y.seq);
+function photoBlockHTML(dev, n, title){
+  const list = photosOf(S.step, dev, n);
+  return `<div class="phblock">${title?`<div class="small"><b>${esc(title)}</b></div>`:""}
+   ${list.length?`<div class="phlist">${list.map(p=>`<div class="ph"><img data-ph="${p.id}" alt="Photo ${esc(p.name)}"><div class="phn"><span class="mono">${esc(p.name)}</span><span class="${p.up?"":"muted"}">${p.up?"✓ sent":p.lost?"not found on this device any more":"not sent yet"}</span></div><button type="button" class="btn sm ghost" data-act="rmphoto" data-id="${p.id}" aria-label="Remove photo ${esc(p.name)}">✕</button></div>`).join("")}</div>`:""}
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label class="btn sm"><input type="file" accept="image/*" multiple hidden data-photo="1" data-dev="${esc(dev)}" data-n="${n}">+ ${list.length?"Add another photo":"Add a photo"}</label><span class="small phmsg" id="phmsg_${esc(dev)}_${n}" role="status">${esc((S.phMsg||{})[dev+"_"+n]||"")}</span></div></div>`;
+}
+function photosFieldHTML(f, a){
+  const pref = photoPref(); const where = pref==="folder" ? `the folder you chose${S.phFolder?` (“${esc(S.phFolder)}”)`:""}` : pref==="download" ? "the Downloads folder of this device" : pref==="none" ? "this survey only (no copy on the device)" : "";
+  let h = `<div class="fld photos"><div class="lbl">${esc(f.label)}<span class="opt-tag">optional</span></div><div class="hint">${esc(f.hint||"")}</div>`;
+  if (f.rowsOf) { const rows = Array.isArray(a[f.rowsOf]) ? a[f.rowsOf] : []; h += rows.map((r,i)=>photoBlockHTML(f.dev, i+1, `${f.rowLabel||f.dev} ${i+1}${filled(r.man)||filled(r.mod)?` · ${[r.man,r.mod].filter(filled).join(" ")}`:""}`)).join(""); }
+  else h += photoBlockHTML(f.dev, 1, "");
+  return h + (where?`<div class="small muted">Copies of the photos are saved to ${where}. <button type="button" class="linkbtn" data-act="phstore">Change</button></div>`:"") + `</div>`;
+}
+/* further devices of the same kind (battery 2, 3 …): one card per device with its own photos */
+function cardsHTML(f, a){
+  const rows = Array.isArray(a[f.id]) ? a[f.id] : [];
+  let h = "";
+  rows.forEach((r,i)=>{
+    h += `<div class="dcard2"><div class="dcard2-h"><b>${esc(f.cardLabel)} ${i+2}</b><button type="button" class="btn sm ghost" data-act="rmrow" data-k="${f.id}" data-i="${i}" aria-label="Remove ${esc(f.cardLabel)} ${i+2}">✕ Remove</button></div>
+      ${photoBlockHTML(f.dev, i+2, "Photo of the identification / data plate")}
+      <div class="row2">${f.cols.map(c=>{ const val=r[c.k]??""; const id=`r_${f.id}_${i}_${c.k}`; const at=`id="${id}" data-k="${f.id}" data-i="${i}" data-c="${c.k}"`;
+        const inp = c.t==="select" ? `<select ${at}><option value="">– select –</option>${c.o.map(o=>`<option ${val===o?"selected":""}>${esc(o)}</option>`).join("")}</select>`
+          : c.t==="number" ? `<input type="text" ${numAttrs(c.int?"int":"dec", c.max)} ${colCheck(c,val).err?'class="bad" aria-invalid="true"':""} ${at} value="${esc(val)}">` : `<input type="text" ${at} value="${esc(val)}">`;
+        return `<div class="fld"><label for="${id}">${esc(c.l)}</label>${inp}</div>`; }).join("")}</div></div>`;
+  });
+  h += `<div class="rep-actions"><button type="button" class="btn sm" data-act="addrow" data-k="${f.id}">+ ${esc(f.addLabel)}</button></div>`;
+  repeatMsgs(f, a).forEach(m => { h += numMsg(m.err ? {err:`${f.cardLabel} ${m.row+1}, ${m.col}: ${m.err}`} : {warn:`${f.cardLabel} ${m.row+1}, ${m.col}: ${m.warn}`}); });
+  return h;
+}
 function repeatHTML(f, a){
+  if (f.cards) return cardsHTML(f, a);
   let rows = a[f.id]; if (!Array.isArray(rows)) rows = [];
   if (rows.length < (f.min||0)) { while (rows.length < f.min) rows.push({}); a[f.id] = rows; }
   let h = `<div class="tbl-wrap"><table class="g"><thead><tr><th scope="col">#</th>${f.cols.map(c=>`<th scope="col">${esc(c.l)}</th>`).join("")}${f.sum?`<th scope="col">kW</th>`:""}<th></th></tr></thead><tbody>`;
@@ -1046,16 +1247,32 @@ function repeatHTML(f, a){
   repeatMsgs(f, a).forEach(m => { h += numMsg(m.err ? {err:`Row ${m.row}, ${m.col}: ${m.err}`} : {warn:`Row ${m.row}, ${m.col}: ${m.warn}`}); });
   return h;
 }
-function fieldHTML(f, a){
+/* "Information not available" directly under a field: offered on pages with several fields (NA_CTX is set while such a page is drawn) */
+let NA_CTX = false;
+const NA_TYPES = new Set(["text","number","textarea","single","multi","yn","grid","repeat","money","select","time"]);
+const fieldNaOK = f => NA_CTX && !!f.id && NA_TYPES.has(f.t) && !f.noNa && !f.flag;
+const canNAstep = s => !s.custom && s.part!=="p0" && s.part!=="p6" && !s.block && !s.noNA;
+function fieldHTML(f, a, inRow){
   if (f.when && !f.when(a)) return "";
+  if (f.t==="row") return fieldInner(f, a);
+  const ok = fieldNaOK(f);
+  const box = on => `<label class="na-tog fna"><input type="checkbox" id="fna_${f.id}" data-kind="fna" data-k="${f.id}" ${on?"checked":""}> Information not available</label>`;
+  if (ok && a[f.id+"__na"]) return `<div class="fld is-na" data-f="${f.id}"><div class="lbl">${esc(f.label||"")}</div>${box(true)}</div>`;
+  const h = fieldInner(f, a);
+  return ok && h ? h.replace(/<\/div>$/, box(false) + "</div>") : h;
+}
+function fieldInner(f, a){
   const wrapOpen = `<div class="fld" data-f="${f.id||""}">`;
   switch(f.t){
+    case "hidden": return "";
+    case "photos": return photosFieldHTML(f, a);
+    case "geo": { const at = a.p1_gps_at, acc = num(a.p1_gps_acc); return `<div class="fld"><div><button type="button" class="btn sm" data-act="geo">Use the current position of this device</button></div><div class="hint">Use this button only while you are in, or very close to, the facility that is assessed: it reads the position of this phone, tablet or computer and fills in both fields. The browser asks for your permission first. Inside buildings the position can be inaccurate; if possible, stand outside.</div><div class="small" id="geoMsg" role="status">${esc(S.geoMsg || (filled(at) ? `Position captured on ${fmtAt(at)}${acc!=null?`, accurate to about ${fmt(acc)} m`:""}.` : ""))}</div></div>`; }
     case "idbox": return `<div class="idbox"><div class="small muted">Your survey ID</div><div class="idcode mono">${esc(cur().code)}</div><div class="small muted">Started ${esc(new Date(cur().created).toLocaleDateString("en-GB",{dateStyle:"long"}))}</div></div>`;
     case "country": { const v=a[f.id]||""; return `${wrapOpen}${lbl(f,"f_"+f.id)}<select id="f_${f.id}" data-k="${f.id}" data-live="1"><option value="">– select your country –</option>${COUNTRIES.map(([c,n])=>`<option value="${c}" ${v===c?"selected":""}>${esc(n)}</option>`).join("")}</select></div>`; }
     case "h": return `<div><div class="sub-h">${esc(f.label)}</div>${f.hint?`<div class="hint small muted" style="margin-top:10px">${esc(f.hint)}</div>`:""}</div>`;
     case "info": return f.collapsed ? `<details class="info"><summary style="cursor:pointer;font-weight:600">${esc(f.collapsed)}</summary><div style="margin-top:8px">${f.html}</div></details>` : `<div class="info">${f.html}</div>`;
     case "computed": { const h = f.fn(a); return h ? `<div class="computed">${h}</div>` : ""; }
-    case "row": return `<div class="fld">${f.label?`<div class="lbl">${esc(f.label)}</div>`:""}<div class="row2">${f.fields.map(x=>fieldHTML(x,a)).join("")}</div></div>`;
+    case "row": return `<div class="fld">${f.label?`<div class="lbl">${esc(f.label)}</div>`:""}<div class="row2">${f.fields.map(x=>fieldHTML(x,a,true)).join("")}</div></div>`;
     case "single": return `${wrapOpen}<div class="lbl">${esc(f.label)}${f.opt?`<span class="opt-tag">optional</span>`:""}</div>${dep(f)}${hint(f)}${choiceList(f,a,false,f.options)}</div>`;
     case "multi": return `${wrapOpen}<div class="lbl">${esc(f.label)}${f.opt?`<span class="opt-tag">optional</span>`:""}</div>${dep(f)}${hint(f)}${choiceList(f,a,true,f.options)}</div>`;
     case "deptpick": { const o = deptOptions(a); const free = a[f.id+"__free"]??""; return `${wrapOpen}<div class="lbl">${esc(f.label)}</div>${dep(f)}${o.length?choiceList(f,a,true,o):`<div class="hint">No departments were selected in question ${QN("q9")}. Describe them below, or <button type="button" class="linkbtn" data-act="goto" data-step="q9">add them in question ${QN("q9")}</button>.</div>`}<input type="text" id="f_${f.id}__free" data-k="${f.id}__free" value="${esc(free)}" placeholder="${o.length?"Other / details (optional)":"e.g. emergency, adult ICU, operating theatre, maternity"}" aria-label="Other departments"></div>`; }
@@ -1080,7 +1297,8 @@ function header(){
   </header>`;
 }
 function posInfo(a){ const act = activeSteps(a); const i = act.findIndex(s=>s.id===S.step); return {i, n:act.length}; }
-function render(){
+function render(){ renderCore(); hydratePhotos(); }
+function renderCore(){
   if (S.view==="test") { app.innerHTML = header() + testHTML(); return; }
   if (S.view==="home" || !cur()) { S.view="home"; app.innerHTML = header() + welcomeHTML(); return; }
   const a = A();
@@ -1090,7 +1308,7 @@ function render(){
   if (fb0 && STEPS.indexOf(st) > STEPS.indexOf(fb0)) { st = fb0; S.step = st.id; }
   if (S.returnTo) { const r = STEPS.find(x => x.id===S.returnTo); if (!r || (r.when && !r.when(a)) || r.id===S.step) S.returnTo = null; }
   const pi = posInfo(a);
-  app.innerHTML = header() + `${pbarHTML(a)}<div class="shell">${railHTML(a)}${S.railOpen?`<div class="scrim" data-act="rail"></div>`:""}<main class="main" id="main"><div class="wrap">${S.otherTab?`<div class="banner" role="alert">This survey was changed in another tab or window of this browser. Please work in one tab only: close this one, or reload it to see the latest answers.</div>`:""}${stepHTML(st,a)}</div></main></div>${footHTML(st,a)}<datalist id="dl_cur">${currencies().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
+  app.innerHTML = `<div class="stick">${header()}${pbarHTML(a)}${hotlineHTML()}</div>` + (S.cancelAsk ? cancelHTML() : "") + `<div class="shell">${railHTML(a)}${S.railOpen?`<div class="scrim" data-act="rail"></div>`:""}<main class="main" id="main"><div class="wrap${TESTER?" has-fb":""}">${S.otherTab?`<div class="banner" role="alert">This survey was changed in another tab or window of this browser. Please work in one tab only: close this one, or reload it to see the latest answers.</div>`:""}<div class="stepcol">${stepHTML(st,a)}</div>${fbHTML(st)}</div></main></div>${footHTML(st,a)}<datalist id="dl_cur">${currencies().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>`;
 }
 /* two bars: where the participant is in the questionnaire, and how much is answered
    (the second is the figure shown on the start page, in the question list and in the dashboard) */
@@ -1098,6 +1316,39 @@ function pbarHTML(a){
   const p = progress(a); const act = activeSteps(a); const i = Math.max(0, act.findIndex(s => s.id===S.step)); const pos = act.length > 1 ? Math.round(i/(act.length-1)*100) : 0;
   const bar = (cls, pct, label, txt) => `<div class="pbar-row"><span class="pbar-l">${label}</span><div class="pbar ${cls}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${esc(label)}: ${esc(txt)}"><i style="width:${pct}%"></i></div><span class="pbar-pct mono">${txt}</span></div>`;
   return `<div class="pbar-wrap">${bar("pos", pos, "Progress", `page ${i+1} of ${act.length}`)}${bar("ans", p.pct, "Answered", `${p.pct}%`)}</div>`;
+}
+/* hotline: WhatsApp chats with the survey team (always visible below the two bars) */
+/* The hotline contacts are not part of this page, which anybody can open: they are read from the file "hotline.json"
+   in the private answers repository each time the survey is opened, and kept on the device for use without a connection. */
+const HOT_KEY = "o2e-hotline";
+function cleanHot(j){ const arr = Array.isArray(j) ? j : (j && Array.isArray(j.contacts) ? j.contacts : []);
+  return arr.filter(x => x && typeof x === "object").map(x => [String(x.name||"").trim().slice(0,80), String(x.whatsapp||x.phone||"").replace(/[^\d+ ]/g,"").trim().slice(0,24), String(x.topics||"").trim().slice(0,220)]).filter(x => x[0] && x[1].replace(/\D/g,"").length >= 7).slice(0,8); }
+let HOT = []; try { HOT = cleanHot(JSON.parse(localStorage.getItem(HOT_KEY) || "[]")); } catch(e){}
+async function loadHotline(){
+  if (!ghReady() || navigator.onLine === false) return;
+  try {
+    const r = SRV() ? await fetch(SRV() + "?a=hotline&t=" + Date.now(), {headers:{"X-O2E-Key": String(CONFIG.SERVER_KEY || "")}, cache:"no-store"}) : await fetch(`https://api.github.com/repos/${encodeURIComponent(CONFIG.GITHUB_OWNER)}/${encodeURIComponent(CONFIG.GITHUB_REPO)}/contents/hotline.json?ref=${encodeURIComponent(CONFIG.GITHUB_BRANCH || "main")}&t=${Date.now()}`, {headers:{Authorization:"Bearer " + ghToken(), Accept:"application/vnd.github.raw+json"}, cache:"no-store"});
+    let next = null;
+    if (r.status === 404) next = [];                       // file removed: no hotline line
+    else if (r.ok) next = cleanHot(JSON.parse(await r.text()));
+    if (next && JSON.stringify(next) !== JSON.stringify(HOT)) { HOT = next; try { if (next.length) localStorage.setItem(HOT_KEY, JSON.stringify(next.map(([name, whatsapp, topics]) => ({name, whatsapp, topics})))); else localStorage.removeItem(HOT_KEY); } catch(e){} if (S.view === "step" && !S.cancelAsk) rerenderKeepFocus(); }
+  } catch(e){}
+}
+function hotlineHTML(){
+  if (!HOT.length) return "";
+  const c = cur(); const link = p => `https://wa.me/${p.replace(/\D/g,"")}?text=${encodeURIComponent(`Survey ${c?c.code:""}${S.step&&STEPS.find(x=>x.id===S.step)&&STEPS.find(x=>x.id===S.step).no?`, question ${STEPS.find(x=>x.id===S.step).no}`:""}: `)}`;
+  return `<div class="hot ${S.hotOpen?"open":""}"><button type="button" class="hot-t" data-act="hot" aria-expanded="${S.hotOpen?"true":"false"}">Hotline chat (WhatsApp) <span class="hot-arrow" aria-hidden="true">${S.hotOpen?"▴":"▾"}</span></button><div class="hot-list">${HOT.map(([n,p,d])=>`<a href="${link(p)}" target="_blank" rel="noopener"><b>${esc(n)}</b> <span class="mono">${esc(p)}</span><span class="hot-d">${esc(d)}</span></a>`).join("")}</div></div>`;
+}
+function cancelHTML(){
+  const c = cur(); const st = subState(c); const sent = st.state==="sent" || st.state==="changed";
+  return `<div class="modal" id="cancelDlg" role="dialog" aria-modal="true" aria-labelledby="cancelTitle"><div class="box" style="max-width:540px">
+   <div id="cancelTitle" style="font-family:var(--f-display);font-size:1.25rem;font-weight:600">Cancel the survey?</div>
+   <p class="small" style="margin:0">${sent ? `This survey was submitted on ${esc(fmtAt(st.last))}; that submission stays with the survey team in any case.${st.state==="changed" ? " Changes made since then have not been submitted." : ""}` : "Your answers have not been submitted yet."}</p>
+   <div class="dlg-btns">
+    <button type="button" class="btn pri" data-act="cancelpause">Go back to the start page – continue later<span>Your answers and photos stay saved on this device; you continue on this page.</span></button>
+    <button type="button" class="btn danger" data-act="cancelwipe">Delete this survey from this device<span>${sent ? "Cannot be undone. What was submitted is not deleted from the survey team’s data." : "Cannot be undone. Nothing will reach the survey team."}</span></button>
+    <button type="button" class="btn ghost" data-act="cancelno">Cancel – return to the survey</button>
+   </div></div></div>`;
 }
 function currencies(){ const set = new Set(["MGA","XOF","XAF","ZMW","KES","TZS","UGX","MWK","NGN","GHS","ETB","USD","EUR"]); const a=A(); Object.keys(a).forEach(k=>{ if(k.endsWith("_cur") && filled(a[k])) set.add(a[k]); }); return [...set]; }
 function railHTML(a){
@@ -1128,11 +1379,13 @@ function stepHTML(s, a){
   const na = isNA(s);
   const pi = posInfo(a);
   let h = `<div class="eyebrow"><span class="chip ${s.part}">${esc(pt.l)}</span>${s.sec?`<span>${esc(s.sec)}</span>`:""}${s.req||s.block?`<span class="chip req">Required</span>`:(s.custom?"":`<span class="chip opt">Optional</span>`)}</div>
-  <div class="step-h">${s.no?`<div class="bignum ${s.req?"req":""}" aria-label="Question ${s.no}">${s.no}</div>`:""}<div><h2>${esc(s.title)}</h2>${s.help?`<p class="help">${esc(s.help)}</p>`:""}</div></div>`;
+  <div class="step-h">${s.no?`<div class="bignum ${s.req?"req":""}" aria-label="Question ${s.no}">${s.no}</div>`:""}<div><h2>${esc(s.title)}</h2>${(s.helpFn||s.help)?`<p class="help">${esc(s.helpFn ? s.helpFn(a) : s.help)}</p>`:""}</div></div>`;
   if (s.custom==="diary") return h + diaryHTML(a);
   if (s.custom==="review") return h + reviewHTML(a);
   if (na) { h += `<div class="card"><div class="na-box"><b>Marked as “information not available”.</b><div class="small muted" style="margin:4px 0 8px">Reason / note:</div><textarea id="na_note" data-na="${s.id}">${esc(typeof na==="string"?na:"")}</textarea><div style="margin-top:8px"><button type="button" class="btn sm" data-act="unna" data-step="${s.id}">Answer this question after all</button></div></div></div>`; return h; }
-  h += `<div class="card" id="stepCard">${s.fields.map(f=>fieldHTML(f,a)).join("")}</div>`;
+  const nIn = flatFields(s.fields, a).filter(f => inputTypes.has(f.t)).length;
+  NA_CTX = canNAstep(s) && nIn > 1;
+  try { h += `<div class="card" id="stepCard">${s.fields.map(f=>fieldHTML(f,a)).join("")}${canNAstep(s)?`<label class="na-tog na-page"><input type="checkbox" data-act="na" data-step="${s.id}"> Information not available${nIn>1?" for this whole page":""}</label>`:""}</div>`; } finally { NA_CTX = false; }
   const w = s.warn ? s.warn(a) : [];
   if (w.length) h += `<div class="warns" style="margin-top:14px" role="status">${w.map(x=>`<div class="warn"><b>Check:</b> ${esc(x)}</div>`).join("")}</div>`;
   return h;
@@ -1146,13 +1399,13 @@ function footHTML(s, a){
   const block = stepBlock(s, a);
   const ret = S.returnTo && S.returnTo!==s.id ? (activeSteps(a).find(x=>x.id===S.returnTo) || null) : null;
   return `<div class="foot"><div class="in">
-    <button type="button" class="btn" data-act="prev" ${prev?"":"disabled"}>← Back</button>
-    ${canNA && !na?`<label class="na-tog"><input type="checkbox" data-act="na" data-step="${s.id}"> Information not available</label>`:""}
+    <button type="button" class="btn f-back" data-act="prev" aria-label="Back" ${prev?"":"disabled"}>←<span class="hide-narrow">Back</span></button>
+    <button type="button" class="btn sm danger f-cancel" data-act="cancelask" aria-label="Cancel the survey">Cancel<span class="hide-narrow">the survey</span></button>
     <div class="sp"></div>
-    ${skippedAhead>0?`<span class="small muted">skips ${skippedAhead} not applicable</span>`:""}
-    ${block?`<span class="small" style="color:var(--req)">${esc(block)}</span>`:""}
+    ${skippedAhead>0?`<span class="small muted hide-narrow">skips ${skippedAhead} not applicable</span>`:""}
+    ${block?`<span class="small f-block" style="color:var(--req)">${esc(block)}</span>`:""}
     ${ret?`<button type="button" class="btn pri" data-act="return" ${block?"disabled":""}>↩ Back to ${ret.no?`Q${ret.no}`:esc(ret.title)}</button>`:""}
-    ${next?`<button type="button" class="btn ${ret?"":"pri"}" data-act="next" ${block?"disabled":""}>${next.no?`Next: Q${next.no}`:`Next: ${esc(next.title)}`} →</button>`:""}
+    ${next?`<button type="button" class="btn f-next ${ret?"":"pri"}" data-act="next" ${block?"disabled":""}>${next.no?`Next: Q${next.no}`:`Next: ${esc(next.title)}`} →</button>`:""}
   </div></div>`;
 }
 
@@ -1254,11 +1507,15 @@ function submitCardHTML(a){
   let h = `<div class="card" id="submitCard"><div><div class="lbl" style="font-weight:600;font-size:1.15rem;font-family:var(--f-display)">${okSubs.length?"Submit an update":"Submit the survey"}</div>
     <div class="small muted" style="margin-top:4px;max-width:65ch">${okSubs.length
       ? `You already submitted this survey (ID <b class="mono">${esc(c.code)}</b>). If you add information later, for example more days of the interruption diary, submit again: the newest submission replaces the earlier one.${ss.state==="sent" && !ss.unknown ? ` <b>Nothing has changed since your last submission.</b>` : ss.state==="changed" ? ` <b style="color:var(--warn)">You changed answers since your last submission: please submit the update.</b>` : ""}`
-      : `Your answers are encrypted on this device and sent to the workshop organisers with your survey ID <b class="mono">${esc(c.code)}</b>. You can submit now and send an update later with the same ID, for example after finishing the interruption diary.`}</div></div>`;
+      : `Your answers are encrypted on this device and sent to the survey team with your survey ID <b class="mono">${esc(c.code)}</b>. You can submit now and send an update later with the same ID, for example after finishing the interruption diary.`}</div></div>`;
   if (missing.length) h += `<div class="warn">Please complete or correct ${missing.map(m=>`<button type="button" class="linkbtn" data-act="goto" data-step="${m[0]}">${esc(m[1])}</button>`).join(", ")} first.</div>`;
-  if (st.state==="sending") h += `<div class="note-ok" role="status">Encrypting and sending your answers…</div>`;
+  const nPh = (c.photos||[]).length, nPhOpen = photosOpen(c).length;
+  if (nPh) h += `<div class="small muted">${nPh} photo(s) belong to this survey${nPhOpen ? `; ${nPhOpen} of them will be sent now` : "; all of them have been sent"}.</div>`;
+  if (st.state==="sending") h += `<div class="note-ok" role="status">${esc(st.msg || "Encrypting and sending your answers…")}</div>`;
+  if (st.state==="queued" || (c.pending && !st.state)) h += `<div class="warn" role="alert"><b>No connection: your answers could not be sent yet.</b> This device has no internet connection at the moment, or the storage server cannot be reached.<br>Nothing is lost. Your answers${nPhOpen?" and photos":""} are saved on this device and will be sent <b>automatically</b> as soon as this device is online again and this page is open. If you close the page, simply open it again when you have a connection: sending then starts by itself. You will see a confirmation here.
+     <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn sm" data-act="submit">Try to send now</button>${st.url?`<a class="btn sm" href="${st.url}" download="${esc(st.name)}">Download the encrypted answers instead (without photos)</a>`:""}</div></div>`;
   if (st.state==="ok") h += `<div class="note-ok" role="status"><b>Thank you, your answers have been submitted.</b><br>Survey ID <b class="mono">${esc(c.code)}</b> · ${esc(new Date(st.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}))}</div>`;
-  if (st.state==="fail") h += `<div class="warn" role="alert"><b>Your answers could not be sent automatically.</b> (${esc(st.err)})<br>Nothing is lost: your answers stay saved on this device. Please try again later${st.url?`, or download the encrypted file below and send it by e-mail to ${CONFIG.CONTACT?esc(CONFIG.CONTACT):"the workshop organisers"}. Only the organisers can open it.`:"."}
+  if (st.state==="fail") h += `<div class="warn" role="alert"><b>Your answers could not be sent automatically.</b> (${esc(st.err)})<br>Nothing is lost: your answers stay saved on this device. Please try again later${st.url?`, or download the encrypted file below and send it by e-mail to ${CONFIG.CONTACT?esc(CONFIG.CONTACT):"the survey team"}. Only the survey team can open it.`:"."}
      ${st.url?`<div style="margin-top:8px"><a class="btn sm" href="${st.url}" download="${esc(st.name)}">Download ${esc(st.name)}</a></div>`:""}</div>`;
   h += `<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn pri" data-act="submit" ${missing.length||st.state==="sending"?"disabled":""}>${okSubs.length?"Submit update":"Submit survey"}</button>
      <button type="button" class="btn" data-act="backup">Save a backup copy (.json)</button></div>`;
@@ -1276,13 +1533,15 @@ function flatten(a){
     if (na) { out.push({...base, field:"Status", item:"", value:"Information not available"+(typeof na==="string"&&na?` – ${na}`:"")}); return; }
     if (s.custom==="diary"){ const d=c.diary; const ev=validEvents(c,a); if(!d.from&&!d.to&&!ev.length) return; out.push({...base, field:"Recorded period", item:"", value:`${d.from||"?"} – ${d.to||"?"} (${diaryDays(d).length} of ${dayRange(d.from,d.to).length} days passed)`}); out.push({...base, field:"Interruptions recorded", item:"", value:String(ev.length)}); channels(a).forEach(k=>{ const es=ev.filter(e=>e.ch===k); if(es.length) out.push({...base, field:CH[k].l, item:"", value:`${es.length} interruption(s), ${fmt(es.reduce((t,e)=>t+dur(e),0)/60,1)} h`}); }); return; }
     if (s.custom) return;
+    { const ph = ((c && c.photos) || []).filter(p => p.q===s.id); if (ph.length) out.push({...base, field:"Photos", item:"", value:ph.map(p => p.name).join("; ")}); }
     flatFields(s.fields, a).forEach(f=>{
       if (!inputTypes.has(f.t)) return; const v=a[f.id]; const L=f.ex||f.label||"";
+      if (a[f.id+"__na"]) { out.push({...base, field:L, item:"", value:"Information not available"}); return; }
       switch(f.t){
         case "single": if(filled(v)) out.push({...base, field:L, item:"", value:optLabel(f,a,v)}); break;
         case "yn": if(filled(v)) out.push({...base, field:L, item:"", value:v==="yes"?"Yes":"No"}); break;
         case "multi": case "deptpick": { const arr=f.t==="deptpick"?deptSel(a,f.id):(Array.isArray(v)?v:[]); const parts=arr.map(x=>optLabel(f,a,x)); if(f.t==="deptpick"&&filled(a[f.id+"__free"])) parts.push(a[f.id+"__free"]); if(parts.length) out.push({...base, field:L, item:"", value:parts.join("; ")}); break; }
-        case "grid": { const rows=f.rowsFn?f.rowsFn(a):f.rows; rows.forEach(r=>f.cols.forEach(cc=>{ const x=((v||{})[r.k]||{})[cc.k]; if(filled(x)) out.push({...base, field:L, item:f.cols.length>1?`${r.l} – ${cc.l}`:r.l, value:String(x)}); })); break; }
+        case "grid": { const rows=f.rowsFn?f.rowsFn(a):f.rows; rows.forEach(r=>{ if (f.flag && ((v||{})[r.k]||{})[f.flag.k]) { out.push({...base, field:L, item:r.l, value:f.flag.l}); return; } f.cols.forEach(cc=>{ const x=((v||{})[r.k]||{})[cc.k]; if(filled(x)) out.push({...base, field:L, item:f.cols.length>1?`${r.l} – ${cc.l}`:r.l, value:String(x)}); }); }); break; }
         case "repeat": (Array.isArray(v)?v:[]).forEach((r,i)=>{ const txt=f.cols.filter(cc=>filled(r[cc.k])).map(cc=>`${cc.l}: ${r[cc.k]}`).join("; "); if(txt) out.push({...base, field:L, item:`Row ${i+1}`, value:txt}); }); break;
         case "check": if(v) out.push({...base, field:L, item:"", value:"Yes"}); break;
         case "money": if(filled(v)) out.push({...base, field:L, item:"", value:`${v} ${a[f.id+"_cur"]||""}`.trim()}); break;
@@ -1299,7 +1558,7 @@ const DEPT_ROWS = DEPTS.filter(d => d[0]!=="none" && !(d[2]||{}).nobeds).map(d =
 const META_COLS = [
   ["id","Survey ID"],["submitted_at","Submitted at (UTC)"],["started_at","Started at (UTC)"],["submission_no","Submission number for this ID"],["app_version","App version"],
   ["respondent_name","Respondent name"],["respondent_country","Respondent country"],["respondent_country_code","Respondent country (ISO code)"],["consent_at","Consent given at (UTC)"],
-  ["pages_total","Number of applicable pages"],["pages_answered","Pages answered or marked 'not available'"],["pages_blank","Pages left blank"],["pct_answered","% of applicable pages answered"],["na_questions","Questions marked 'information not available'"],["checks_open","Number of open plausibility hints"],["checks_list","Open plausibility hints"]];
+  ["pages_total","Number of applicable pages"],["pages_answered","Pages answered or marked 'not available'"],["pages_blank","Pages left blank"],["pct_answered","% of applicable pages answered"],["na_questions","Questions marked 'information not available'"],["na_fields","Single fields marked 'information not available'"],["photos","Number of photos"],["photo_names","File names of the photos"],["entry_first","First data entry (UTC)"],["entry_last","Latest data entry (UTC)"],["checks_open","Number of open plausibility hints"],["checks_list","Open plausibility hints"]];
 function allFields(fields){ const out=[]; (fields||[]).forEach(f => { if (f.t==="row") allFields(f.fields).forEach(x => out.push(x)); else out.push(f); }); return out; }
 const hasSpec = f => (f.options||[]).some(o => o.spec);
 let _cols = null;
@@ -1307,7 +1566,7 @@ function columns(){
   if (_cols) return _cols;
   const cols = []; const seen = new Set();
   const add = (key, label, s, type) => { if (seen.has(key)) return; seen.add(key); cols.push({key, label, q: s && s.xno ? "Q"+s.xno : "", title: s ? s.title : "", part: s ? PARTS.find(p=>p.k===s.part).l : "Meta", type}); };
-  META_COLS.forEach(([k,l]) => add(k, l, null, ["submission_no","pages_total","pages_answered","pages_blank","pct_answered","checks_open"].includes(k) ? "number" : "text"));
+  META_COLS.forEach(([k,l]) => add(k, l, null, ["submission_no","pages_total","pages_answered","pages_blank","pct_answered","checks_open","photos"].includes(k) ? "number" : "text"));
   STEPS.forEach(s => {
     if (s.custom==="review") return;
     if (s.custom==="diary"){
@@ -1320,13 +1579,13 @@ function columns(){
       if (f.id==="meta_name") return; // exported as respondent_name
       const L = f.ex || f.label || "";
       switch (f.t) {
-        case "info": case "h": case "computed": case "idbox": return;
+        case "info": case "h": case "computed": case "idbox": case "photos": case "geo": return;
         case "country": return;
         case "money": add(f.id, L+" (amount)", s, "number"); add(f.id+"_cur", L+" (currency)", s, "text"); return;
         case "single": add(f.id, L, s, "text"); if (hasSpec(f)) add(f.id+"_spec", L+" – specification", s, "text"); return;
         case "multi": f.options.forEach(o => add(`${f.id}__${o.v}`, `${L}: ${o.l}`, s, "0/1")); if (hasSpec(f)) add(f.id+"_spec", L+" – specification", s, "text"); return;
         case "deptpick": add(f.id, L, s, "text"); return;
-        case "grid": { const rows = f.rowsFn ? DEPT_ROWS : f.rows; rows.forEach(r => f.cols.forEach(c => add(`${f.id}__${r.k}__${c.k}`, `${L}: ${r.l}${f.cols.length>1?" – "+c.l:""}`, s, "number"))); return; }
+        case "grid": { const rows = f.rowsFn ? DEPT_ROWS : f.rows; rows.forEach(r => { f.cols.forEach(c => add(`${f.id}__${r.k}__${c.k}`, `${L}: ${r.l}${f.cols.length>1?" – "+c.l:""}`, s, "number")); if (f.flag) add(`${f.id}__${r.k}__${f.flag.k}`, `${L}: ${r.l} – ${f.flag.l}`, s, "0/1"); }); return; }
         case "repeat": add(f.id+"__rows", L+": number of entries", s, "number"); if (f.sum) add(f.id+"__kw", L+": installed power (kW)", s, "number"); if (f.id==="p2_gens") add("p2_gens__kw", "Generators: total rated power in kW (rows given in kW)", s, "number"); add(f.id+"__list", L+": entries", s, "text"); return;
         default: if (f.id) add(f.id, L+(f.unit?` (${f.unit})`:""), s, f.t==="number"?"number":"text");
       }
@@ -1341,7 +1600,10 @@ function record(c, submittedAt, subNo){
   Object.assign(v, {id:c.code, submitted_at:submittedAt, started_at:c.created, submission_no:subNo, app_version:APP_VERSION,
     respondent_name:a.meta_name, respondent_country: a.meta_country ? countryName(a.meta_country) : "", respondent_country_code:a.meta_country, consent_at:c.consent,
     pages_total:p.total, pages_answered:p.done, pages_blank:p.blank.length, pct_answered:p.pct,
-    na_questions: activeSteps(a).filter(s => isNA(s, c)).map(s => s.xno).filter(Boolean).join(" "), checks_open:W.length, checks_list:W.join(" | ")});
+    na_questions: activeSteps(a).filter(s => isNA(s, c)).map(s => s.xno).filter(Boolean).join(" "), checks_open:W.length, checks_list:W.join(" | "),
+    photos:(c.photos||[]).length, photo_names:(c.photos||[]).map(p => p.name).join(" | "),
+    entry_first: Object.values(c.log||{}).map(x => x.first).filter(Boolean).sort()[0] || "", entry_last: Object.values(c.log||{}).map(x => x.last).filter(Boolean).sort().pop() || ""});
+  const naF = [];
   const active = new Set(activeSteps(a).map(s => s.id));
   STEPS.forEach(s => {
     if (!active.has(s.id) || isNA(s, c) || s.custom==="review") return;
@@ -1357,6 +1619,7 @@ function record(c, submittedAt, subNo){
     const visible = new Set(flatFields(s.fields, a).map(f => f.id).filter(Boolean));
     allFields(s.fields).forEach(f => {
       if (!f.id || !visible.has(f.id) || f.id==="meta_name") return;
+      if (a[f.id+"__na"]) { naF.push(f.id); return; }
       const x = a[f.id];
       switch (f.t) {
         case "country": return;
@@ -1367,7 +1630,7 @@ function record(c, submittedAt, subNo){
         case "multi": { const arr = Array.isArray(x) ? x : []; if (arr.length) f.options.forEach(o => v[`${f.id}__${o.v}`] = arr.includes(o.v) ? 1 : 0);
           if (hasSpec(f)) v[f.id+"_spec"] = f.options.filter(o => o.spec && arr.includes(o.v)).map(o => a[f.id+"__"+o.v]).filter(filled).join("; "); return; }
         case "deptpick": { const arr = deptSel(a, f.id); const ls = arr.map(k => k.startsWith("o:") ? k.slice(2) : (DEPT_L[k]||k)); if (filled(a[f.id+"__free"])) ls.push(a[f.id+"__free"]); v[f.id] = ls.join("; "); return; }
-        case "grid": { const rows = f.rowsFn ? f.rowsFn(a) : f.rows; const g = x || {}; rows.forEach(r => f.cols.forEach(c => { const y = (g[r.k]||{})[c.k]; if (filled(y)) v[`${f.id}__${r.k}__${c.k}`] = y; })); return; }
+        case "grid": { const rows = f.rowsFn ? f.rowsFn(a) : f.rows; const g = x || {}; rows.forEach(r => { if (f.flag && (g[r.k]||{})[f.flag.k]) { v[`${f.id}__${r.k}__${f.flag.k}`] = 1; return; } f.cols.forEach(c => { const y = (g[r.k]||{})[c.k]; if (filled(y)) v[`${f.id}__${r.k}__${c.k}`] = y; }); }); return; }
         case "repeat": { const rows = (Array.isArray(x)?x:[]).filter(r => Object.values(r).some(filled)); v[f.id+"__rows"] = rows.length;
           if (f.sum) v[f.id+"__kw"] = +(rows.reduce((t,r)=>{ const n=num(r.n), w=num(r.w); return t + (n!=null&&w!=null ? n*w : 0); },0)/1000).toFixed(3);
           if (f.id==="p2_gens") v.p2_gens__kw = rows.reduce((t,r)=>{ const k=num(r.rated); return t + (k!=null && (r.unit||"kW")==="kW" ? k : 0); },0);
@@ -1376,6 +1639,7 @@ function record(c, submittedAt, subNo){
       }
     });
   });
+  v.na_fields = naF.join(" ");
   return v;
 }
 function buildTSV(c, submittedAt, subNo){ const cols = columns(); const v = record(c, submittedAt, subNo); return cols.map(x=>x.key).join("\t") + "\r\n" + cols.map(x => clean(v[x.key])).join("\t") + "\r\n"; }
@@ -1401,8 +1665,25 @@ async function encryptPayload(obj){
 /* ---------- storing in the private GitHub repository ---------- */
 function ghToken(){ const t = String(CONFIG.GITHUB_TOKEN||"").trim(); if (!t.startsWith("enc:")) return t; try { return atob(t.slice(4)).split("").reverse().join(""); } catch(e){ return ""; } }
 const wait = ms => new Promise(res => setTimeout(res, ms));
-function ghReady(){ return !!(CONFIG.GITHUB_OWNER && CONFIG.GITHUB_REPO && ghToken() && pemBody(CONFIG.PUBLIC_KEY)); }
-async function ghPut(path, text, message){
+function ghReady(){ if (SRV()) return !!pemBody(CONFIG.PUBLIC_KEY); return !!(CONFIG.GITHUB_OWNER && CONFIG.GITHUB_REPO && ghToken() && pemBody(CONFIG.PUBLIC_KEY)); }
+/* Storage: GitHub (default) or, if SERVER_URL is set in o2e-config.js, the institute's own server (api.php).
+   "mail" is the plain text of the notification e-mail; only the own server sends it, GitHub never receives it. */
+const SRV = () => String(CONFIG.SERVER_URL || "").trim();
+async function srvPut(path, text, note, okIfExists, mail){
+  for (let attempt = 0; ; attempt++) {
+    let r;
+    try { r = await fetch(SRV() + "?a=put", {method:"POST", headers:{"Content-Type":"application/json", "X-O2E-Key": String(CONFIG.SERVER_KEY || "")}, body: JSON.stringify({path, content:text, note:note || "", mail:mail || ""})}); }
+    catch(e){ if (attempt < 2) { await wait(1500 * (attempt + 1)); continue; } throw new Error("no connection to the survey server (offline or blocked network)"); }
+    if (r.ok) return;
+    if (r.status === 409 && (attempt > 0 || okIfExists)) return;   // already stored
+    if ((r.status === 429 || r.status >= 500) && attempt < 3) { await wait(1000 * (attempt + 1) + Math.random() * 1000); continue; }
+    let m = ""; try { m = (await r.json()).error || ""; } catch(e){}
+    if (r.status === 401 || r.status === 403) throw new Error("the survey server rejected the access key of this survey");
+    throw new Error(`the survey server answered HTTP ${r.status}${m ? ": " + m : ""}`);
+  }
+}
+async function ghPut(path, text, message, okIfExists, mail){
+  if (SRV()) return srvPut(path, text, message, okIfExists, mail);
   const url = `https://api.github.com/repos/${encodeURIComponent(CONFIG.GITHUB_OWNER)}/${encodeURIComponent(CONFIG.GITHUB_REPO)}/contents/${path.split("/").map(encodeURIComponent).join("/")}`;
   const body = JSON.stringify({message, content: btoa(text), branch: CONFIG.GITHUB_BRANCH || "main"});
   /* GitHub answers 409 when two people submit at the same moment, and sometimes 5xx: such requests are simply repeated */
@@ -1412,7 +1693,7 @@ async function ghPut(path, text, message){
     catch(e){ if (attempt < 2) { await wait(1500 * (attempt + 1)); continue; } throw new Error("no connection to GitHub (offline or blocked network)"); }
     if (r.ok) return;
     let m = ""; try { m = (await r.json()).message || ""; } catch(e){}
-    if (r.status === 422 && attempt > 0 && /sha/i.test(m)) return;   // the earlier attempt had already stored the file
+    if (r.status === 422 && (attempt > 0 || okIfExists) && /sha/i.test(m)) return;   // the earlier attempt had already stored the file
     const busy = r.status === 409 || r.status === 429 || r.status >= 500 || (r.status === 403 && /rate limit/i.test(m));
     if (busy && attempt < 3) { await wait(1000 * (attempt + 1) + Math.random() * 1000); continue; }
     if (r.status === 401) throw new Error("GitHub rejected the access token (expired or revoked)");
@@ -1423,43 +1704,80 @@ async function ghPut(path, text, message){
 function payloadFor(c, at, subNo){
   const copy = JSON.parse(JSON.stringify(c)); const chs = channels(c.answers);
   (copy.diary.events||[]).forEach(e => { const i = evIssue(e, c.diary, chs); if (i) e.not_counted = i; });
-  delete copy.submissions;
+  delete copy.submissions; delete copy.fb; delete copy.fbSent; delete copy.pendingFb;
   return {format:"o2e-response", version:3, app_version:APP_VERSION, numbering:"excel", id:c.code, submitted_at:at, submission_no:subNo,
-          record: record(c, at, subNo), overview: flatten(c.answers), columns: columns().map(x => [x.key, x.label, x.q, x.type]), assessment: copy};
+          record: record(c, at, subNo), overview: flatten(c.answers), columns: columns().map(x => [x.key, x.label, x.q, x.type]),
+          steps: STEPS.filter(s => s.custom!=="review").map(s => [s.id, String(s.xno||""), String(s.no||""), s.title]), assessment: copy};
 }
-async function submitSurvey(){
-  const c = cur(); if (!c) return;
+const withCur = (c, fn) => { const sv = S.cur; S.cur = c.id; try { return fn(); } finally { S.cur = sv; } };
+const isConnErr = e => navigator.onLine === false || /no connection/i.test(String(e && e.message));
+let sending = false;
+/* photos are sent one by one, each encrypted like the answers, to <folder>/<survey ID>/photos/<file name>.json */
+async function sendPhotos(c, onMsg){
+  const list = photosOpen(c); let sent = 0;
+  for (const p of list) {
+    if (onMsg) onMsg(`Sending photo ${sent + 1} of ${list.length}…`);
+    const blob = await PH.get(p.id);
+    if (!blob) { p.lost = true; continue; }
+    const enc = await encryptPayload({format:"o2e-photo", version:1, id:c.code, name:p.name, question:String(p.xno || p.qno || ""), device:p.dev, device_no:p.n, photo_no:p.seq, taken_at:p.at, type:"image/jpeg", data:b64(await blob.arrayBuffer())});
+    await ghPut(`${CONFIG.GITHUB_PATH || "responses"}/${c.code}/photos/${p.name}.json`, JSON.stringify(Object.assign({id:c.code, name:p.name, submitted_at:new Date().toISOString()}, enc)), `Photo ${p.name}`, true);
+    p.up = new Date().toISOString(); sent++; saveListOnly();
+  }
+  return sent;
+}
+/* auto = true: called by the app itself when the device is online again and a submission is waiting */
+async function submitSurvey(auto){
+  const c = auto ? (S.active ? S.list[S.active] : null) : cur(); if (!c || sending) return;
+  if (auto && withCur(c, () => !!firstBlocked(c.answers))) return;
+  sending = true;
   const now = new Date(); const at = now.toISOString(); const subNo = (c.submissions||[]).filter(x=>x.ok).length + 1;
   const name = `${c.code}_${stamp(now)}.json`;
-  S.submit = {state:"sending"}; rerenderKeepFocus();
+  const onReview = () => S.view==="step" && S.cur===c.id && S.step==="review";
+  const show = msg => { if (auto) return; S.submit = {state:"sending", msg}; if (onReview()) rerenderKeepFocus(); };
+  show("");
   c.submissions = c.submissions || []; const hash = contentHash(c);   // fingerprint of what is being sent
-  let fileText = "";
+  let fileText = "", answersSent = false, photoErr = "";
   try {
-    const enc = await encryptPayload(payloadFor(c, at, subNo));
-    fileText = JSON.stringify(Object.assign({id:c.code, submitted_at:at}, enc));
-    if (!ghReady()) throw new Error("the survey is not connected to the storage yet");
-    await ghPut(`${CONFIG.GITHUB_PATH || "responses"}/${c.code}/${stamp(now)}.json`, fileText, `Response ${c.code} (${subNo})`);
-    c.submissions.push({at, ok:true}); c.subHash = hash; c.subHashV = HASH_V; c.lastStep = "review";
-    S.submit = null; S.view = "home"; S.cur = null; S.homeNote = {code:c.code, at}; S.returnTo = null; S.evDraft = null;
-    saveListOnly(); render(); window.scrollTo(0,0); return;
+    if (!auto || c.pending) {
+      const enc = await encryptPayload(withCur(c, () => payloadFor(c, at, subNo)));
+      fileText = JSON.stringify(Object.assign({id:c.code, submitted_at:at}, enc));
+      if (!ghReady()) throw new Error("the survey is not connected to the storage yet");
+      await ghPut(`${CONFIG.GITHUB_PATH || "responses"}/${c.code}/${stamp(now)}.json`, fileText, `Response ${c.code} (${subNo})`);
+      c.submissions.push(auto ? {at, ok:true, auto:true} : {at, ok:true}); c.subHash = hash; c.subHashV = HASH_V; delete c.pending; answersSent = true; saveListOnly();
+    }
+    let nPh = 0;
+    try { nPh = await sendPhotos(c, show); delete c.pendingPhotos; } catch(e){ photoErr = e.message; c.pendingPhotos = true; }
+    try { await sendFeedback(c); delete c.pendingFb; } catch(e){ c.pendingFb = true; }
+    saveListOnly();
+    const left = photosOpen(c).length; const lastOk = (c.submissions.filter(x => x.ok).pop() || {}).at || at;
+    const note = {code:c.code, at:lastOk, auto:!!auto, photosLeft:left, photoErr, photosOnly:!answersSent};
+    if (!auto) { c.lastStep = "review"; S.submit = null; S.view = "home"; S.cur = null; S.homeNote = note; S.returnTo = null; S.evDraft = null; saveListOnly(); render(); window.scrollTo(0,0); }
+    else if (answersSent || nPh) { if (S.view==="home") { S.homeNote = note; render(); } else if (S.view==="step") { S.submit = null; rerenderKeepFocus(); } toast(answersSent ? "You are online again: your answers were sent to the survey team." : "You are online again: your photos were sent to the survey team.", 5000, "big"); }
   } catch(e){
-    c.submissions.push({at, ok:false, err:e.message});
-    S.submit = {state:"fail", err:e.message, name, url: fileText ? URL.createObjectURL(new Blob([fileText], {type:"application/json"})) : ""};
+    if (isConnErr(e)) { c.pending = c.pending || at; if (!auto) S.submit = {state:"queued", name, url: fileText ? URL.createObjectURL(new Blob([fileText], {type:"application/json"})) : ""}; }
+    else if (!auto) { c.submissions.push({at, ok:false, err:e.message}); S.submit = {state:"fail", err:e.message, name, url: fileText ? URL.createObjectURL(new Blob([fileText], {type:"application/json"})) : ""}; }
+    saveListOnly();
+    if (!auto && onReview()) { rerenderKeepFocus(); const card = document.getElementById("submitCard"); if (card) card.scrollIntoView({block:"center"}); }
   }
-  saveNow(); rerenderKeepFocus();
-  const card = document.getElementById("submitCard"); if (card) card.scrollIntoView({block:"center"});
+  sending = false;
 }
+/* a submission that could not be sent for lack of a connection is sent as soon as the device is online again (while this page is open) */
+function autoTick(){ const c = S.active ? S.list[S.active] : null; if (!c || sending || navigator.onLine === false || !ghReady()) return; if (c.pending || ((c.submissions||[]).some(x => x.ok) && ((c.pendingPhotos && photosOpen(c).length) || (c.pendingFb && fbOpen(c))))) submitSurvey(true); }
+function refreshOnline(){ const el = document.getElementById("saveState"); if (el) el.innerHTML = saveLabel(); if (S.view==="home") render(); }
+window.addEventListener("online", () => { refreshOnline(); setTimeout(autoTick, 1500); setTimeout(loadHotline, 800); });
+window.addEventListener("offline", refreshOnline);
+setInterval(autoTick, 45000);
 function downloadBackup(){
   const c = cur(); const name = `O2E_${c.id}_backup_${stamp(new Date())}.json`;
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buildJSON(c, "")], {type:"application/json"})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-function toast(t){ const el=document.createElement("div"); el.className="toast"; el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(),1800); }
+function toast(t, ms, cls){ const el=document.createElement("div"); el.className="toast"+(cls?" "+cls:""); el.setAttribute("role","status"); el.textContent=t; document.body.appendChild(el); setTimeout(()=>el.remove(), ms||1800); }
 
 /* ---------- connection test (start page link or ?test=1) ---------- */
 function testHTML(){
   const t = S.testResult; const tok = ghToken();
   const okRow = (l, ok, v) => `<tr><th>${l}</th><td>${ok?"✓":"<b style=\"color:var(--bad)\">missing</b>"} ${v||""}</td></tr>`;
-  return `<div class="home"><h2 style="font-size:2rem">Connection test</h2><p class="muted" style="max-width:65ch">For the workshop team: sends a small encrypted test file to the GitHub repository with the current settings. It is stored under <span class="mono">${esc((CONFIG.GITHUB_PATH||"responses")+"/_test/")}</span> and ignored by the dashboard.</p>
+  return `<div class="home"><h2 style="font-size:2rem">Connection test</h2><p class="muted" style="max-width:65ch">For the survey team: sends a small encrypted test file to the storage (${SRV() ? "the own server" : "the GitHub repository"}) with the current settings. It is stored under <span class="mono">${esc((CONFIG.GITHUB_PATH||"responses")+"/_test/")}</span> and ignored by the dashboard.</p>
    <p class="small muted">Settings read from: <b>${CONFIG._file ? "o2e-config.js (next to this file)" : "this file (no o2e-config.js found)"}</b> · survey version ${APP_VERSION}</p>
    <div class="card"><div class="info"><table>
      ${okRow("Repository", CONFIG.GITHUB_OWNER && CONFIG.GITHUB_REPO, `<span class="mono">${esc(CONFIG.GITHUB_OWNER+"/"+CONFIG.GITHUB_REPO)}</span> · branch <span class="mono">${esc(CONFIG.GITHUB_BRANCH||"main")}</span>`)}
@@ -1488,8 +1806,8 @@ function welcomeHTML(){
   return `<div class="home">
    ${storageOK?"":`<div class="banner">This browser does not allow saving answers on this device (for example in a private window). You can still fill in the survey, but please submit before closing the page.</div>`}
    <div class="welcome">
-    ${note ? `<div class="note-ok" role="status"><b>Thank you, your answers have been submitted.</b><br>Survey ID <b class="mono">${esc(note.code)}</b> · ${esc(new Date(note.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}))}. The survey stays on this device: you can change or complete it at any time and submit an update.</div>` : ""}
-    <div class="eyebrow"><span class="chip p1">Pre-workshop survey</span><span>${esc(CONFIG.PROJECT)}</span></div>
+    ${note ? `<div class="note-ok" role="status"><b>${note.photosOnly ? "Your photos have been sent." : note.auto ? "You are online again: your answers were sent automatically." : "Thank you, your answers have been submitted."}</b><br>Survey ID <b class="mono">${esc(note.code)}</b> · ${esc(new Date(note.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}))}. The survey stays on this device: you can change or complete it at any time and submit an update.${note.photosLeft ? `<br><b>${note.photosLeft} photo(s) could not be sent yet.</b> They will be sent automatically when the connection allows it and this page is open.` : ""}</div>` : ""}
+    <div class="eyebrow"><span class="chip p1">Facility assessment</span><span>${esc(CONFIG.PROJECT)}</span></div>
     <h2>Power and oxygen supply of your health facility</h2>
     ${c0 ? "" : `<p class="lead">This survey looks at how your facility is supplied with electricity and medical oxygen, where interruptions happen, and which devices depend on them. The results help to develop suggestions for a more reliable supply.</p>
     <div class="facts">
@@ -1500,14 +1818,16 @@ function welcomeHTML(){
     ${c0 ? currentHTML(c0) : ""}
     <div class="card privacy">
      <div class="lbl" style="font-weight:600;font-family:var(--f-display);font-size:1.15rem">${c0 ? "Start a new survey" : "Data protection"}</div>
-     ${c0 ? `<p class="small muted" style="margin:0">For another health facility. The new survey gets a new survey ID and replaces the current survey (<span class="mono">${esc(c0.code)}</span>), which is deleted from this device. What you submitted stays with the organisers.</p>` : ""}
+     ${c0 ? `<p class="small muted" style="margin:0">For another health facility. The new survey gets a new survey ID and replaces the current survey (<span class="mono">${esc(c0.code)}</span>), which is deleted from this device. What you submitted stays with the survey team.</p>` : ""}
      <ul>
-      <li>We collect your <b>name and country</b>, and information about your facility: its supply, equipment and staffing. We do not ask for phone numbers or e-mail addresses.</li>
-      <li>Each survey gets a random <b>survey ID</b>. When you submit, your answers are <b>encrypted on your device</b> and stored in a private repository; only the workshop organisers hold the key to read them.</li>
+      <li>We collect your <b>name and country</b>, and information about your facility: its location, supply, equipment and staffing. We do not ask for phone numbers or e-mail addresses.</li>
+      <li><b>Photos</b> that you add (data plates of devices, the electricity bill, the facility) are sent encrypted together with your answers. Please do not photograph patients, staff or other people.</li>
+      <li>Each survey gets a random <b>survey ID</b>. When you submit, your answers are <b>encrypted on your device</b> and stored ${SRV() ? "on a server of the survey team" : "in a private repository"}; only the survey team hold the key to read them.</li>
+      <li>The tool notes the date and time at which each page was filled in, and, if you use the position button, the position of your device at that moment.</li>
       <li>Participation is voluntary; you can stop at any time.${CONFIG.CONTACT?` To have your data corrected or deleted, contact ${esc(CONFIG.CONTACT)} and quote your survey ID.`:""}</li>
      </ul>
      <label class="check"><input type="checkbox" id="consent" ${S.consent?"checked":""} data-act="consent"><span>I have read this information and agree to take part.</span></label>
-     ${S.confirmNew && c0 ? confirmNewHTML(c0) : `<div><button type="button" class="btn ${c0?"":"pri"}" data-act="new" ${S.consent?"":"disabled"}>${c0 ? "Start a new survey (new survey ID)" : "Start a new survey →"}</button></div>`}
+     ${S.accessOpen && !accessOK() ? accessHTML() : S.confirmNew && c0 ? confirmNewHTML(c0) : `<div><button type="button" class="btn ${c0?"":"pri"}" data-act="new" ${S.consent?"":"disabled"}>${c0 ? "Start a new survey (new survey ID)" : "Start a new survey →"}</button></div>`}
     </div>
     <div class="small muted" style="display:flex;gap:14px;flex-wrap:wrap"><button type="button" class="linkbtn" data-act="import">Restore from a backup file</button><button type="button" class="linkbtn" data-act="testview">Connection test (for the survey team)</button>${S.demo?`<button type="button" class="linkbtn" data-act="example">Load example (fictitious data)</button>`:""}</div>
     <div id="homeMsg" class="small" role="status"></div>
@@ -1525,15 +1845,17 @@ function currentHTML(it){
    <div><b class="mono">${esc(it.code)}</b>${it.example?` <span class="tag-ex">example</span>`:""}</div>
    <div class="small muted">${esc([a.meta_name, a.p1_town, a.meta_country?countryName(a.meta_country):""].filter(Boolean).join(" · ")||"No answers yet")} · ${p.done} of ${p.total} pages answered (${p.pct}%)</div>
    <div class="small">${status}</div>
+   ${it.pending ? `<div class="warn small"><b>Waiting for an internet connection.</b> Your answers will be sent automatically as soon as this device is online and this page is open${navigator.onLine===false?" (the device is offline at the moment)":""}.</div>` : ""}
+   ${(it.photos||[]).length ? `<div class="small muted">${it.photos.length} photo(s), ${photosOpen(it).length} not sent yet</div>` : ""}
    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn pri" data-act="open" data-id="${it.id}">${st.state==="empty" || st.state==="unsent" ? "Continue this survey →" : "Change or complete this survey →"}</button>${channels(a).length && any(a,"p2_main") ? `<button type="button" class="btn" data-act="opendiary" data-id="${it.id}">Add an interruption to the diary</button>` : ""}</div>
-   ${st.state==="changed" ? `<div class="small muted">Open the survey and use “Submit update” on the last page so that the organisers receive your changes.</div>` : ""}
+   ${st.state==="changed" ? `<div class="small muted">Open the survey and use “Submit update” on the last page so that the survey team receive your changes.</div>` : ""}
   </div>`;
 }
 function confirmNewHTML(c0){
   const st = subState(c0); const sent = st.state==="sent";
   const head = sent ? "The current survey will be deleted from this device." : st.state==="changed" ? "The current survey has changes that were not submitted." : "The current survey has not been submitted yet.";
-  const text = sent ? `Survey <span class="mono">${esc(c0.code)}</span> was submitted, and that submission stays with the organisers. After you start a new survey you can no longer change it or add entries to its interruption diary on this device.`
-    : `Survey <span class="mono">${esc(c0.code)}</span> will be deleted from this device when you start a new one${st.state==="changed" ? ", and the changes will not reach the organisers" : ", and the organisers will not receive it"}.`;
+  const text = sent ? `Survey <span class="mono">${esc(c0.code)}</span> was submitted, and that submission stays with the survey team. After you start a new survey you can no longer change it or add entries to its interruption diary on this device.`
+    : `Survey <span class="mono">${esc(c0.code)}</span> will be deleted from this device when you start a new one${st.state==="changed" ? ", and the changes will not reach the survey team" : ", and the survey team will not receive it"}.`;
   return `<div class="warn" role="alert"><b>${head}</b><br>${text}
    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">${sent ? "" : `<button type="button" class="btn pri" data-act="openreview" data-id="${c0.id}">Open the current survey to submit it</button>`}<button type="button" class="btn ${sent?"pri":""}" data-act="newforce">${sent ? "Delete it and start a new survey" : "Delete it and start a new survey anyway"}</button><button type="button" class="btn ghost" data-act="cancelnew">Cancel</button></div></div>`;
 }
@@ -1543,6 +1865,8 @@ function rerenderKeepFocus(){ const ae=document.activeElement; const id=ae&&ae.i
 function refreshRailAndFoot(){ if(!cur()||S.view!=="step") return; const a=A(); const st=STEPS.find(s=>s.id===S.step); const rail=document.querySelector(".rail"); if(rail){ const t=rail.scrollTop; rail.outerHTML=railHTML(a); document.querySelector(".rail").scrollTop=t; } const foot=document.querySelector(".foot"); if(foot&&st) foot.outerHTML=footHTML(st,a); const pb=document.querySelector(".pbar-wrap"); if(pb) pb.outerHTML=pbarHTML(a); }
 
 app.addEventListener("input", e=>{
+  if (e.target.dataset && e.target.dataset.kind === "fb") { const t = e.target, c = cur(); if (!c) return; c.fb = c.fb || {}; const arr = c.fb[S.step] = c.fb[S.step] || []; const i = +t.dataset.i; while (arr.length <= i) arr.push({item:"", kind:"bug", text:""}); arr[i][t.dataset.f] = t.value; arr[i].at = new Date().toISOString(); save(false); return; }
+  if (e.target.id === "acc_pw") { S.accPw = e.target.value; return; }   // kept, so that a redraw of the page does not empty the field
   const t=e.target; if(!S.cur || S.view!=="step") return;
   if (t.dataset.na){ cur().na[t.dataset.na] = t.value || true; save(); return; }
   if (t.dataset.d){ cur().diary[t.dataset.d] = t.value; save(); return; }
@@ -1554,7 +1878,7 @@ app.addEventListener("input", e=>{
   const val = t.dataset.num ? (normNum(t.value, parseKind(t.dataset.num), t.dataset.max!==undefined ? +t.dataset.max : null) ?? t.value) : t.value;
   if (t.dataset.r!==undefined){ a[k]=a[k]||{}; a[k][t.dataset.r]=a[k][t.dataset.r]||{}; a[k][t.dataset.r][t.dataset.c]=val; }
   else if (t.dataset.i!==undefined){ a[k]=Array.isArray(a[k])?a[k]:[]; a[k][+t.dataset.i]=a[k][+t.dataset.i]||{}; a[k][+t.dataset.i][t.dataset.c]=val; }
-  else { a[k]=val; if (t.dataset.money && filled(t.value) && !filled(a[k+"_cur"])) { const last = lastCurrency(); if (last){ a[k+"_cur"]=last; const ci=document.getElementById("f_"+k+"_cur"); if(ci) ci.value=last; } } }
+  else { a[k]=val; if (k==="p1_lat" || k==="p1_lon") { delete a.p1_gps_acc; delete a.p1_gps_at; S.geoMsg = ""; } if (t.dataset.money && filled(t.value) && !filled(a[k+"_cur"])) { const last = lastCurrency(); if (last){ a[k+"_cur"]=last; const ci=document.getElementById("f_"+k+"_cur"); if(ci) ci.value=last; } } }
   if (k.endsWith("_cur")) cur().lastCur = t.value;
   save(); clearTimeout(railT); railT=setTimeout(refreshRailAndFoot, k==="meta_name"?0:400);
 });
@@ -1566,9 +1890,14 @@ document.addEventListener("pointerup", ()=>{ setTimeout(()=>{ ptrDown=false; if(
 document.addEventListener("pointercancel", ()=>{ ptrDown=false; }, true);
 function scheduleRender(){ if (ptrDown) pendingRender=true; else setTimeout(rerenderKeepFocus,0); }
 app.addEventListener("change", e=>{
+  if (e.target.id === "acc_show") { S.accShow = e.target.checked; const i = document.getElementById("acc_pw"); if (i) i.type = S.accShow ? "text" : "password"; return; }
+  if ((e.target.dataset && e.target.dataset.kind === "fb") || /^acc_/.test(e.target.id || "")) return;
   const t=e.target;
   if (t.dataset.act==="consent"){ S.consent=t.checked; render(); const c=document.getElementById("consent"); c&&c.focus(); return; }
   if(!S.cur || S.view!=="step") return;
+  if (t.dataset.photo){ const files = [...(t.files||[])]; const dev = t.dataset.dev, n = +t.dataset.n; t.value = ""; addPhotos(dev, n, files); return; }
+  if (t.dataset.kind==="gflag"){ const a=A(), k=t.dataset.k; a[k] = (a[k] && typeof a[k]==="object") ? a[k] : {}; if (t.checked) a[k][t.dataset.r] = {[t.dataset.c]:true}; else if (a[k][t.dataset.r]) delete a[k][t.dataset.r][t.dataset.c]; save(); scheduleRender(); return; }
+  if (t.dataset.kind==="fna"){ const a=A(), k=t.dataset.k; if (t.checked) { a[k+"__na"] = true; delete a[k]; delete a[k+"_cur"]; } else delete a[k+"__na"]; save(); scheduleRender(); return; }
   if (t.dataset.act==="na"){ cur().na[t.dataset.step]=true; save(); scheduleRender(); return; }
   if (t.dataset.act==="toggleSkipped"){ S.showSkipped=t.checked; scheduleRender(); return; }
   if (t.dataset.d){ cur().diary[t.dataset.d]=t.value; save(); scheduleRender(); return; }
@@ -1591,17 +1920,36 @@ app.addEventListener("change", e=>{
   const st=STEPS.find(x=>x.id===S.step); if (st && (st.warn || (st.fields||[]).some(f=>f.t==="computed"||(f.t==="row"&&f.fields.some(x=>x.t==="computed"))))) scheduleRender(); else refreshRailAndFoot();
 });
 function readDraft(){ const g=id=>document.getElementById(id); return g("ev_date")?{date:g("ev_date").value, ch:g("ev_ch").value, start:g("ev_s").value, end:g("ev_e").value, reason:g("ev_r").value, note:g("ev_note").value, est:g("ev_est").checked}:{}; }
+/* a chosen single-choice answer can be removed again by clicking it once more */
 app.addEventListener("click", e=>{
+  const t = e.target; if (!t || t.tagName!=="INPUT" || t.type!=="radio" || t.dataset.kind!=="single" || !S.cur || S.view!=="step") return;
+  const a = A(); if (a[t.dataset.k] === t.value) { delete a[t.dataset.k]; t.checked = false; save(); scheduleRender(); }
+});
+app.addEventListener("click", e=>{
+  if (e.target.id==="cancelDlg") { S.cancelAsk=false; rerenderKeepFocus(); return; }
   const b=e.target.closest("[data-act]"); if(!b || b.tagName==="INPUT") return; const act=b.dataset.act;
   switch(act){
+    case "geo": captureGeo(); break;
+    case "hot": S.hotOpen=!S.hotOpen; rerenderKeepFocus(); break;
+    case "cancelask": S.cancelAsk=true; rerenderKeepFocus(); { const f=document.querySelector('#cancelDlg [data-act="cancelpause"]'); if (f) f.focus(); } break;
+    case "cancelno": S.cancelAsk=false; rerenderKeepFocus(); break;
+    case "cancelpause": S.cancelAsk=false; saveNow(); S.view="home"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; render(); window.scrollTo(0,0); break;
+    case "cancelwipe": { const c=cur(); S.cancelAsk=false; clearTimeout(saveT); if (c) { dropPhotosOf(c); delete S.list[c.id]; } S.active=null; S.cur=null; try { localStorage.removeItem(ACTIVE_KEY); } catch(err){} saveListOnly(); S.view="home"; S.consent=false; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; render(); window.scrollTo(0,0); toast("The survey was deleted from this device.", 3000); break; }
+    case "rmphoto": removePhoto(b.dataset.id); break;
+    case "phstore": askPhotoStore().then(() => rerenderKeepFocus()); break;
     case "home": saveNow(); S.view="home"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; render(); window.scrollTo(0,0); break;
     case "new": case "newforce": { if(!S.consent) break; const c0=S.active?S.list[S.active]:null;
+      if (!accessOK()) { S.accessOpen = true; render(); const ac=document.getElementById("accessCard"); if(ac) ac.scrollIntoView({block:"center"}); break; }
       if (act==="new" && c0 && subState(c0).state!=="empty") { /* the current survey would be deleted: always ask */ S.confirmNew=true; render(); const w=document.querySelector(".privacy .warn"); if(w) w.scrollIntoView({block:"center"}); break; }
       const id=newAssessment(); setActive(id); S.cur=id; S.view="step"; S.step="about"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; saveNow(); render(); window.scrollTo(0,0); break; }
     case "cancelnew": S.confirmNew=false; render(); break;
+    case "accenter": accEnter(); break;
+    case "fbadd": { const c=cur(); if(!c) break; c.fb = c.fb || {}; const arr = c.fb[S.step] = c.fb[S.step] || [{item:"", kind:"bug", text:""}]; arr.push({item:"", kind:"bug", text:""}); save(false); rerenderKeepFocus(); const t=document.getElementById(`fb_${S.step}_${arr.length-1}`); if(t) t.focus(); break; }
+    case "fbdel": { const c=cur(); if(!c || !c.fb || !c.fb[S.step]) break; c.fb[S.step].splice(+b.dataset.i, 1); save(false); rerenderKeepFocus(); break; }
     case "openreview": S.cur=b.dataset.id; S.view="step"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; S.step="review"; render(); window.scrollTo(0,0); break;
     case "example": { const id=newAssessment(exampleData()); S.list[id].example=true; setActive(id); S.homeNote=null; S.confirmNew=false; saveNow(); render(); break; }
-    case "import": document.getElementById("importFile").click(); break;
+    case "import": if (!accessOK()) { S.accessOpen = true; render(); const ac=document.getElementById("accessCard"); if(ac) ac.scrollIntoView({block:"center"}); break; }
+      document.getElementById("importFile").click(); break;
     case "opendiary": S.cur=b.dataset.id; S.view="step"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; S.step="diary"; render(); window.scrollTo(0,0); break;
     case "open": S.cur=b.dataset.id; S.view="step"; S.submit=null; S.returnTo=null; S.evDraft=null; S.homeNote=null; S.confirmNew=false; S.step = S.list[S.cur].lastStep || "about"; render(); window.scrollTo(0,0); break;
     case "submit": submitSurvey(); break;
@@ -1617,7 +1965,7 @@ app.addEventListener("click", e=>{
     case "clear": delete A()[b.dataset.k]; save(); rerenderKeepFocus(); break;
     case "unna": delete cur().na[b.dataset.step]; save(); render(); break;
     case "addrow": { const a=A(); a[b.dataset.k]=Array.isArray(a[b.dataset.k])?a[b.dataset.k]:[]; a[b.dataset.k].push({}); save(); render(); const i=a[b.dataset.k].length-1; const first=document.querySelector(`[data-k="${b.dataset.k}"][data-i="${i}"]`); first&&first.focus(); break; }
-    case "rmrow": { const a=A(); if (Array.isArray(a[b.dataset.k])) a[b.dataset.k].splice(+b.dataset.i,1); save(); rerenderKeepFocus(); break; }
+    case "rmrow": { const a=A(); if (Array.isArray(a[b.dataset.k])) a[b.dataset.k].splice(+b.dataset.i,1); shiftDevicePhotos(b.dataset.k, +b.dataset.i); save(); rerenderKeepFocus(); break; }
     case "addev": addEvent(); break;
     case "rmev": { const d=cur().diary; d.events=d.events.filter(x=>x.id!==b.dataset.id); save(); rerenderKeepFocus(); break; }
   }
@@ -1626,7 +1974,7 @@ function announce(msg){ let el=document.getElementById("liveMsg"); if(!el){ el=d
 function go(id){
   const a0 = A(); const fb = firstBlocked(a0);
   if (fb && STEPS.findIndex(x=>x.id===id) > STEPS.findIndex(x=>x.id===fb.id)) { if (S.step!==fb.id) { S.step=fb.id; render(); } toast(`First complete ${fb.no?"question "+fb.no:fb.title}`); return; }
-  if (id===S.returnTo) S.returnTo=null; S.step=id; S.railOpen=false; cur().lastStep=id; save(); render(); window.scrollTo(0,0); const h=document.querySelector(".step-h h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+  if (id===S.returnTo) S.returnTo=null; S.step=id; S.railOpen=false; S.geoMsg=""; S.phMsg={}; cur().lastStep=id; save(false); render(); window.scrollTo(0,0); const h=document.querySelector(".step-h h2"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
 function addEvent(){
   const d=readDraft(); const msg=document.getElementById("ev_msg"); const bad=t=>{ msg.textContent=t; msg.style.color="var(--bad)"; };
   if(!d.date) return bad("Choose the date of the interruption.");
@@ -1649,10 +1997,10 @@ function addEvent(){
 }
 document.getElementById("importFile").addEventListener("change", e=>{
   const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-  r.onload=()=>{ const msg=document.getElementById("homeMsg"); try { const j=JSON.parse(r.result); const as=j.assessment||j; if(!as||typeof as!=="object"||!as.answers||typeof as.answers!=="object"||Array.isArray(as.answers)) throw new Error("not an assessment file"); sanitize(as); const c0=S.active?S.list[S.active]:null; if (c0 && c0.id!==as.id && ["unsent","changed"].includes(subState(c0).state)) throw new Error(`restoring would replace survey ${c0.code}, which has answers that were not submitted. Submit it first, or save a backup copy on its last page`); let id; if (as.id && /^[2-9A-Z]{4}-[2-9A-Z]{4}$/.test(as.id)) { id=as.id; const old=S.list[id]; if (old && (old.updated||"") > (as.updated||"") && contentHash(old)!==contentHash(as)) throw new Error(`survey O2E-${id} on this device was changed more recently (${new Date(old.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}) than this backup, so the backup was not restored`); S.list[id]=Object.assign({}, as, {id, code:"O2E-"+id}); } else id=newAssessment({answers:as.answers, na:as.na||{}, diary:as.diary||{from:"",to:"",events:[]}, created:as.created, lastCur:as.lastCur}); setActive(id); S.homeNote=null; S.confirmNew=false; saveNow(); render(); const m2=document.getElementById("homeMsg"); if(m2){m2.textContent=`Restored survey ${S.list[id].code}. It is now the survey on this device.`; m2.style.color="var(--ok)";} } catch(err){ if(msg){ msg.textContent="This file could not be imported: "+err.message+"."; msg.style.color="var(--bad)"; } } e.target.value=""; };
+  r.onload=()=>{ const msg=document.getElementById("homeMsg"); try { const j=JSON.parse(r.result); const as=j.assessment||j; if(!as||typeof as!=="object"||!as.answers||typeof as.answers!=="object"||Array.isArray(as.answers)) throw new Error("not an assessment file"); sanitize(as); const c0=S.active?S.list[S.active]:null; if (c0 && c0.id!==as.id && ["unsent","changed"].includes(subState(c0).state)) throw new Error(`restoring would replace survey ${c0.code}, which has answers that were not submitted. Submit it first, or save a backup copy on its last page`); let id; if (as.id && /^[2-9A-Z]{4}-[2-9A-Z]{4}$/.test(as.id)) { id=as.id; const old=S.list[id]; if (old && (old.updated||"") > (as.updated||"") && contentHash(old)!==contentHash(as)) throw new Error(`survey O2E-${id} on this device was changed more recently (${new Date(old.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}) than this backup, so the backup was not restored`); S.list[id]=Object.assign({}, as, {id, code:"O2E-"+id}); } else id=newAssessment({answers:as.answers, na:as.na||{}, diary:as.diary||{from:"",to:"",events:[]}, created:as.created, lastCur:as.lastCur}); setActive(id); delete S.list[id].pending; delete S.list[id].pendingPhotos; S.homeNote=null; S.confirmNew=false; saveNow(); render(); const nPh=(S.list[id].photos||[]).filter(p=>!p.up).length; const m2=document.getElementById("homeMsg"); if(m2){m2.textContent=`Restored survey ${S.list[id].code}. It is now the survey on this device.`+(nPh?" A backup file contains the answers but not the photos: photos that were not sent yet are only on the device on which they were taken.":""); m2.style.color="var(--ok)";} markLostPhotos(S.list[id]); } catch(err){ if(msg){ msg.textContent="This file could not be imported: "+err.message+"."; msg.style.color="var(--bad)"; } } e.target.value=""; };
   r.readAsText(f);
 });
-document.addEventListener("keydown", e=>{ if(e.key==="Escape" && S.railOpen){ S.railOpen=false; render(); } });
+document.addEventListener("keydown", e=>{ if(e.key==="Enter" && e.target && e.target.id==="acc_pw"){ e.preventDefault(); accEnter(); return; } if(e.key==="Escape" && S.cancelAsk){ S.cancelAsk=false; rerenderKeepFocus(); } else if(e.key==="Escape" && S.railOpen){ S.railOpen=false; render(); } });
 /* the last keystrokes are saved with a short delay: save at once when the page is hidden or closed (phones close tabs without warning) */
 const flushSave = () => { if (S.cur && S.view==="step") { clearTimeout(saveT); saveNow(); } };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState==="hidden") flushSave(); });
@@ -1660,13 +2008,189 @@ window.addEventListener("pagehide", flushSave);
 /* the same survey open in a second tab: the start page follows the other tab; inside the survey a warning is shown */
 window.addEventListener("storage", e => { if (e.key!==KEY && e.key!==ACTIVE_KEY) return; if (S.view==="home") { load(), render(); } else if (S.view==="step" && !S.otherTab) { S.otherTab=true; scheduleRender(); } });
 
+/* ---------- position of the device ---------- */
+function captureGeo(){
+  const say = t => { S.geoMsg = t; const el = document.getElementById("geoMsg"); if (el) el.textContent = t; };
+  if (!navigator.geolocation) return say("This browser cannot read the position of the device. Please type the coordinates in.");
+  say("Reading the position of this device … this can take up to a minute.");
+  const stepAt = S.step, id = S.cur;
+  navigator.geolocation.getCurrentPosition(pos => {
+    if (S.cur !== id) return; const a = A(); const acc = Math.round(pos.coords.accuracy);
+    a.p1_lat = String(+pos.coords.latitude.toFixed(6)); a.p1_lon = String(+pos.coords.longitude.toFixed(6)); a.p1_gps_acc = String(acc); a.p1_gps_at = new Date().toISOString();
+    S.geoMsg = acc > 500 ? `Position captured, but it is only accurate to about ${fmt(acc)} m. If possible, stand outside and press the button again.` : "";
+    save(); if (S.view==="step" && S.step===stepAt) rerenderKeepFocus();
+  }, err => say(err.code===1 ? "The position could not be read because permission was not given. Allow “location” for this page in the browser settings, or type the coordinates in."
+      : err.code===3 ? "The device did not find its position in time. Try again outdoors, or type the coordinates in." : "The position is not available on this device at the moment. Please type the coordinates in."),
+  {enableHighAccuracy:true, timeout:60000, maximumAge:0});
+}
+
+/* ---------- photos ----------
+   The pictures themselves are kept in the browser's IndexedDB (not in the answers); the survey only stores their list.
+   When the survey is submitted every photo is encrypted and sent as its own file. */
+const PH = (() => {
+  let dbp = null; const mem = new Map();
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open("o2e-photos", 1); r.onupgradeneeded = () => { r.result.createObjectStore("p"); r.result.createObjectStore("kv"); }; r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch(e){ rej(e); } }));
+  const tx = async (store, mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction(store, mode); const rq = fn(t.objectStore(store)); t.oncomplete = () => res(rq && rq.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }); };
+  return {
+    volatile:false,
+    put: async (id, blob) => { mem.set(id, blob); try { await tx("p", "readwrite", st => st.put(blob, id)); } catch(e){ PH.volatile = true; } },
+    get: async id => { if (mem.has(id)) return mem.get(id); try { const b = await tx("p", "readonly", st => st.get(id)); if (b) mem.set(id, b); return b || null; } catch(e){ return null; } },
+    del: async id => { mem.delete(id); try { await tx("p", "readwrite", st => st.delete(id)); } catch(e){} },
+    kvGet: async k => { try { return await tx("kv", "readonly", st => st.get(k)); } catch(e){ return null; } },
+    kvSet: async (k, v) => { try { await tx("kv", "readwrite", st => st.put(v, k)); } catch(e){} }
+  };
+})();
+const PH_URL = new Map();
+function hydratePhotos(){ document.querySelectorAll("img[data-ph]").forEach(async img => { const id = img.dataset.ph; if (!PH_URL.has(id)) { const b = await PH.get(id); if (!b) { img.replaceWith(Object.assign(document.createElement("div"), {className:"phx small muted", textContent:"picture not on this device"})); return; } PH_URL.set(id, URL.createObjectURL(b)); } img.src = PH_URL.get(id); }); }
+/* after restoring a backup: photos whose picture is not stored on this device cannot be sent from here */
+async function markLostPhotos(c){ let ch = false; for (const p of ((c && c.photos) || [])) { if (p.up || p.lost) continue; let b = null; try { b = await PH.get(p.id); } catch(e){} if (!b) { p.lost = true; ch = true; } } if (ch) { saveListOnly(); if (S.view==="step") rerenderKeepFocus(); } }
+function dropPhotosOf(c){ ((c && c.photos) || []).forEach(p => { PH.del(p.id); if (PH_URL.has(p.id)) { URL.revokeObjectURL(PH_URL.get(p.id)); PH_URL.delete(p.id); } }); }
+function removePhoto(id){ const c = cur(); if (!c) return; const p = (c.photos||[]).find(x => x.id===id); if (!p) return; c.photos = c.photos.filter(x => x.id!==id); dropPhotosOf({photos:[p]}); save(); rerenderKeepFocus(); if (p.up) toast("Removed here. The copy that was already sent stays with the survey team.", 3500); }
+/* a device row was removed: its photos go with it, the photos of the following devices move up */
+function shiftDevicePhotos(k, i){
+  const c = cur(); const st = STEPS.find(x => x.id===S.step); if (!c || !st || !st.fields) return; const fs = allFields(st.fields);
+  const card = fs.find(f => f.t==="repeat" && f.cards && f.id===k), rowsOf = fs.find(f => f.t==="photos" && f.rowsOf===k);
+  const dev = card ? card.dev : rowsOf ? rowsOf.dev : null; if (!dev) return; const n = i + (card ? 2 : 1);
+  const gone = (c.photos||[]).filter(p => p.q===S.step && p.dev===dev && p.n===n); dropPhotosOf({photos:gone});
+  c.photos = (c.photos||[]).filter(p => !gone.includes(p)); c.photos.forEach(p => { if (p.q===S.step && p.dev===dev && p.n>n) p.n--; });
+}
+const PH_PREF = "o2e-photo-save";
+const photoPref = () => { try { return localStorage.getItem(PH_PREF) || S.phPrefMem || ""; } catch(e){ return S.phPrefMem || ""; } };
+/* asked when the first photo is added: where copies of the photos are saved on this device */
+function askPhotoStore(){
+  return new Promise(res => {
+    const canFolder = typeof window.showDirectoryPicker === "function";
+    const el = document.createElement("div"); el.className = "modal"; el.id = "phDlg"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.innerHTML = `<div class="box" style="max-width:560px"><div style="font-family:var(--f-display);font-size:1.25rem;font-weight:600">Where should copies of your photos be saved?</div>
+     <p class="small" style="margin:0">Every photo is kept inside this survey on this device and is sent encrypted when you submit. In addition, a copy with a clear file name (date, survey ID, question, device, photo number) can be saved on this device.</p>
+     <div class="dlg-btns">
+      <button type="button" class="btn pri" data-c="download">Downloads folder of this device (standard)<span>Each photo is saved there automatically, in the same place as the backup copies (.json) of the survey.</span></button>
+      ${canFolder ? `<button type="button" class="btn" data-c="folder">Choose another folder …<span>Possible in Chrome and Edge on a computer.</span></button>` : ""}
+      <button type="button" class="btn" data-c="none">Do not save copies on this device<span>The photos then stay inside the survey only.</span></button>
+     </div>${canFolder ? "" : `<p class="small muted" style="margin:0">This browser can only save into its Downloads folder. Which folder that is can be changed in the settings of the browser.</p>`}</div>`;
+    document.body.appendChild(el); const first = el.querySelector("button"); if (first) first.focus();
+    el.addEventListener("click", async e => {
+      const b = e.target.closest("button[data-c]"); if (!b) { if (e.target === el) { el.remove(); res(""); } return; }
+      const c = b.dataset.c;
+      if (c === "folder") { try { const h = await window.showDirectoryPicker({mode:"readwrite", id:"o2e-photos"}); await PH.kvSet("dir", h); S.phFolder = h.name; } catch(err){ return; } }
+      try { localStorage.setItem(PH_PREF, c); } catch(err){} S.phPrefMem = c; el.remove(); res(c);
+    });
+  });
+}
+async function saveLocalCopy(name, blob){
+  const pref = photoPref(); if (!pref || pref === "none") return "";
+  if (pref === "folder") {
+    try { const h = await PH.kvGet("dir"); if (!h) throw new Error("no folder"); S.phFolder = h.name;
+      if ((await h.queryPermission({mode:"readwrite"})) !== "granted" && (await h.requestPermission({mode:"readwrite"})) !== "granted") throw new Error("no permission");
+      const fh = await h.getFileHandle(name, {create:true}); const w = await fh.createWritable(); await w.write(blob); await w.close(); return "folder"; } catch(e){ /* saved to the Downloads folder instead */ }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+  return pref === "folder" ? "fallback" : "download";
+}
+/* photos are reduced to at most 2000 pixels on the longer side (JPEG): large enough to read a data plate, small enough to send */
+async function shrinkImage(file, max, q){
+  let src, w, h;
+  try { src = await createImageBitmap(file, {imageOrientation:"from-image"}); w = src.width; h = src.height; }
+  catch(e){ src = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("not a picture")); im.src = URL.createObjectURL(file); }); w = src.naturalWidth; h = src.naturalHeight; }
+  if (!w || !h) throw new Error("not a picture");
+  const k = Math.min(1, max / Math.max(w, h)); const cv = document.createElement("canvas"); cv.width = Math.max(1, Math.round(w * k)); cv.height = Math.max(1, Math.round(h * k));
+  cv.getContext("2d").drawImage(src, 0, 0, cv.width, cv.height);
+  return new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error("the picture could not be converted")), "image/jpeg", q));
+}
+function setPhMsg(dev, n, t){ S.phMsg = S.phMsg || {}; S.phMsg[dev+"_"+n] = t; const el = document.getElementById(`phmsg_${dev}_${n}`); if (el) el.textContent = t; }
+function photoName(c, st, dev, n, seq, d){ return `${localISO(d).replace(/-/g,"")}_${c.code}_${st.no ? "Q"+st.no : "Docs"}_${dev}${n>1?n:""}_${seq}.jpg`; }
+async function addPhotos(dev, n, files){
+  const c = cur(); const stepId = S.step; const st = STEPS.find(x => x.id===stepId); if (!c || !st || !files.length) return;
+  if (!photoPref()) { const choice = await askPhotoStore(); if (!choice) return; }
+  for (const file of files) {
+    if (S.cur !== c.id) return;
+    setPhMsg(dev, n, "Preparing the photo …");
+    let blob; try { blob = await shrinkImage(file, 2000, 0.85); } catch(e){ setPhMsg(dev, n, ""); toast("This file is not a picture that can be read.", 3000); continue; }
+    c.photos = c.photos || []; const d = new Date();
+    c.usedNames = Array.isArray(c.usedNames) ? c.usedNames : c.photos.map(p => p.name);
+    let seq = Math.max(0, ...c.photos.filter(p => p.q===stepId && p.dev===dev && p.n===n).map(p => p.seq)) + 1;
+    let name = photoName(c, st, dev, n, seq, d); while (c.usedNames.includes(name)) name = photoName(c, st, dev, n, ++seq, d);   // a name is never used twice: the repository keeps files of removed photos
+    c.usedNames.push(name); const id = uid();
+    await PH.put(id, blob);
+    c.photos.push({id, q:stepId, qno:String(st.no||""), xno:String(st.xno||""), dev, n, seq, name, at:d.toISOString(), bytes:blob.size, up:false});
+    const tg = ocrTarget(stepId, dev, n); if (tg.tick) c.answers[tg.tick] = true;
+    withCur(c, () => { const sv = S.step; S.step = stepId; logEntry(); S.step = sv; }); saveNow();
+    const where = await saveLocalCopy(name, blob);
+    setPhMsg(dev, n, PH.volatile ? "This browser cannot keep photos after the page is closed: please submit before closing." : where==="fallback" ? "The chosen folder could not be written to; the copy was saved to the Downloads folder." : "");
+    if (S.cur===c.id && S.view==="step" && S.step===stepId) rerenderKeepFocus();
+    if (tg.kind) {
+      setPhMsg(dev, n, "Reading the values from the photo … (this can take up to a minute)");
+      let got = null; try { got = applyPlate(c, tg, parsePlate(await ocrRead(blob))); } catch(e){ got = null; }
+      if (S.cur !== c.id) return;
+      setPhMsg(dev, n, got === null ? "Automatic reading is not available here. Please type the values in." : "");
+      if (got && got.length) { saveNow(); if (S.view==="step" && S.step===stepId) rerenderKeepFocus(); toast(`Read from the photo: ${got.join(", ")}. Please check the fields and correct them if needed.`, 3000, "big"); }
+      else if (got) toast("No values could be read from this photo. Please type them in.", 3000, "big");
+    }
+  }
+}
+/* which fields a photo of a data plate may fill in */
+function ocrTarget(stepId, dev, n){
+  const st = STEPS.find(x => x.id===stepId); const fs = allFields((st && st.fields) || []);
+  const p = fs.find(f => f.t==="photos" && f.dev===dev), cards = fs.find(f => f.t==="repeat" && f.cards && f.dev===dev);
+  if (p && p.rowsOf) return {kind:p.ocr, row:[p.rowsOf, n-1], gen:p.ocr==="gen", tick:p.tick};
+  if (n===1 && p) return {kind:p.ocr, into:p.into, tick:p.tick};
+  if (n>1 && cards) return {kind:cards.ocr, row:[cards.id, n-2], map:cards.ocrMap, tick:p && p.tick};
+  return {};
+}
+/* text recognition runs in the browser (Tesseract.js from the folder "ocr" next to this file); without that folder nothing is read */
+let ocrP = null;
+function ocrEngine(){
+  const abs = p => new URL(p, location.href).href;
+  return ocrP || (ocrP = new Promise((res, rej) => {
+    if (!/^https?:$/.test(location.protocol)) return rej(new Error("only on a web server"));
+    if (navigator.onLine === false && !("serviceWorker" in navigator)) return rej(new Error("offline"));
+    const sc = document.createElement("script"); sc.src = abs("ocr/tesseract.min.js");
+    sc.onload = async () => { try { res(await window.Tesseract.createWorker("eng", 1, {workerPath:abs("ocr/worker.min.js"), corePath:abs("ocr/"), langPath:abs("ocr/"), gzip:true})); } catch(e){ rej(e); } };
+    sc.onerror = () => rej(new Error("ocr folder missing")); document.head.appendChild(sc);
+  }).catch(e => { ocrP = null; throw e; }));
+}
+async function ocrRead(blob){
+  const w = await ocrEngine();
+  const r = await Promise.race([w.recognize(blob), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 120000))]);
+  return (r && r.data && r.data.text) || "";
+}
+/* picks typical values out of the text of a data plate */
+function parsePlate(text){
+  const T = String(text||"").replace(/[\u00A0\t]+/g, " "); const N = "(\\d{1,6}(?:[.,]\\d{1,3})?)"; const end = "(?![A-Za-z/])";
+  const first = (re) => { const m = T.match(re); return m ? Number(m[1].replace(",", ".")) : null; };
+  const o = {};
+  o.ah = first(new RegExp(N + "\\s*A\\s?[hH]" + end));
+  o.kva = first(new RegExp(N + "\\s*k\\s?VA" + end, "i"));
+  o.v = first(new RegExp("(?:nominal|rated|system|battery)\\s*voltage[^\\d\\n]{0,15}" + N, "i")) ?? first(new RegExp("(?:^|[^A-Za-z\\d.,])" + N + "\\s*V(?:DC|dc|AC|ac)?(?![A-Za-z/])(?!\\s*A)"));
+  const kw = first(new RegExp(N + "\\s*k\\s?W" + "(?![A-Za-z/])", "i"));
+  const w = first(new RegExp("(?:p\\s?max|pmpp|maximum\\s*power|max\\.?\\s*power|rated\\s*power|nominal\\s*power|peak\\s*power)[^\\d\\n]{0,20}" + N + "\\s*W", "i")) ?? first(new RegExp("(?:^|[^A-Za-z\\d.,])" + N + "\\s*W(?:p)?(?![A-Za-z/])"));
+  o.watt = kw != null ? kw * 1000 : w;
+  const line = re => { const m = T.match(re); return m ? m[1].replace(/\s+/g, " ").trim().slice(0, 60) : null; };
+  o.man = line(/(?:manufacturer|manufactured by|made by|brand|company)\s*[:\-]?\s*([^\n]{2,60})/i);
+  o.mod = line(/(?:model|type)(?:\s*(?:no\.?|name|number|designation))?\s*[:\-]?\s*([A-Za-z0-9][^\n]{1,40})/i);
+  return o;
+}
+function applyPlate(c, tg, o){
+  const a = c.answers; const got = []; const r3 = x => String(+(+x).toFixed(3));
+  let row = null; if (tg.row) { const arr = a[tg.row[0]] = Array.isArray(a[tg.row[0]]) ? a[tg.row[0]] : []; row = arr[tg.row[1]] = arr[tg.row[1]] || {}; }
+  const put = (key, val, label) => { if (val == null || val === "") return;
+    if (row) { const col = tg.gen ? ({man:"man", mod:"mod"})[key] : (tg.map||{})[key]; if (!col || filled(row[col])) return; row[col] = String(val); got.push(label); }
+    else if (tg.into) { const k = tg.into[key]; if (!k || filled(a[k])) return; a[k] = String(val); got.push(label); } };
+  put("man", o.man, "manufacturer"); put("mod", o.mod, "model");
+  if (tg.kind === "batt") { put("ah", o.ah != null ? r3(o.ah) : null, `capacity ${o.ah} Ah`); put("v", o.v != null ? r3(o.v) : null, `voltage ${o.v} V`); if (o.watt != null) put("kw", r3(o.watt / 1000), `power ${r3(o.watt / 1000)} kW`); }
+  else if (tg.gen) { const val = o.kva != null ? o.kva : o.watt != null ? o.watt / 1000 : null; if (val != null && !filled(row.rated)) { row.rated = r3(val); row.unit = o.kva != null ? "kVA" : "kW"; got.push(`rated power ${row.rated} ${row.unit}`); } }
+  else if (o.watt != null) { put("w", r3(o.watt), `power ${r3(o.watt)} W`); put("kw", r3(o.watt / 1000), `power ${r3(o.watt / 1000)} kW`); }
+  return got;
+}
+window.O2E.parsePlate = parsePlate;
+
 /* ---------- example (fictitious) ---------- */
 function exampleData(){
   const d0 = new Date(); d0.setDate(d0.getDate()-16); const iso = x => { const d=new Date(d0); d.setDate(d.getDate()+x); return d.toISOString().slice(0,10); };
   return {answers:{
     meta_name:"B. Example", meta_country:"MG",
     p1_region:"North region", p1_town:"Riverside", p1_type:"dh", p1_auth:"gov",
-    p1_pop:"250000", p1_pop_u5:"42000", p1_pop_514:"68000", p1_deliv_y:"9000",
+    p1_owner:"gov", p1_built:"1984", p1_hregion:"North health district", p1_end_malaria:"yes", p1_end_schisto:"yes", p1_end_measles:"no", p1_end_cholera:"no", p1_end_oth:"Tuberculosis", p1_pop_basis:"catch", p1_pop:"250000", p1_pop_u5:"42000", p1_pop_514:"68000", p1_deliv_d:"25", p1_pop_src:"District health office", p1_pop_year:"2022",
     p1_pat:{adm:{ad:"2100",c514:"640",u5:"1150",nb:"420"},o2:{ad:"180",c514:"70",u5:"260",nb:"95"}}, p1_icu:{adm:{ad:"60",c514:"15",u5:"40",nb:"0"}}, p1_los:"5.5",
     p1_bb:"yes", p1_transf:"720", p1_bb_stored:["wb","prbc"],
     p1_beds:"120", p1_bedocc:"85", p1_depts:["triage","ed","icu_g","gw_p","gw_a","mat","ot","lab","pharm"],
@@ -1693,9 +2217,86 @@ function exampleData(){
     {id:uid(), date:iso(11), ch:"me", start:"19:30", end:"23:00", reason:"Unknown", est:true}]}};
 }
 
+/* ---------- access: a password that the survey team sends to the invited participants ----------
+   The password is not part of this page. The file "access.json" in the private answers repository (or in the data
+   folder of the own server) holds a fingerprint of it (PBKDF2), or the password itself as {"password":"…"}. The page
+   reads the file when somebody enters the password and compares; a device is asked once. This keeps people out who
+   merely found the link; it is not a protection against somebody who changes the program of this page. */
+const ACC_KEY = "o2e-access";
+let ACC = null; try { ACC = JSON.parse(localStorage.getItem(ACC_KEY) || "null"); } catch(e){}
+const accSave = () => { try { if (ACC) localStorage.setItem(ACC_KEY, JSON.stringify(ACC)); else localStorage.removeItem(ACC_KEY); } catch(e){} };
+const gateOn = () => ghReady() && String(CONFIG.ACCESS_GATE || "on").toLowerCase() !== "off";
+const accessOK = () => !gateOn() || !!(ACC && ACC.state === "ok");
+async function accHash(text, salt, iterations){ const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(text), "PBKDF2", false, ["deriveBits"]); return b64(await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:unb64(salt), iterations}, key, 256)); }
+async function accFile(){   // -> the content of access.json, null if there is no such file; throws without a connection
+  let r;
+  try { r = SRV() ? await fetch(SRV() + "?a=access&t=" + Date.now(), {headers:{"X-O2E-Key": String(CONFIG.SERVER_KEY || "")}, cache:"no-store"})
+    : await fetch(`https://api.github.com/repos/${encodeURIComponent(CONFIG.GITHUB_OWNER)}/${encodeURIComponent(CONFIG.GITHUB_REPO)}/contents/access.json?ref=${encodeURIComponent(CONFIG.GITHUB_BRANCH || "main")}&t=${Date.now()}`, {headers:{Authorization:"Bearer " + ghToken(), Accept:"application/vnd.github.raw+json"}, cache:"no-store"}); }
+  catch(e){ throw new Error("offline"); }
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error("http " + r.status);
+  try { return JSON.parse(await r.text()); } catch(e){ return {}; }
+}
+async function accMatches(pw, f){   // true / false, null if the file cannot be used
+  if (!f || typeof f !== "object") return null;
+  if (typeof f.password === "string" && f.password.trim()) return pw === f.password.trim().normalize("NFC");
+  if (typeof f.hash === "string" && typeof f.salt === "string") { const it = Math.min(Math.max(parseInt(f.iterations, 10) || 150000, 1000), 2000000); try { return (await accHash(pw, f.salt, it)) === f.hash; } catch(e){ return null; } }
+  return null;
+}
+function accessHTML(){
+  const m = S.accMsg ? `<div class="warn" role="alert" style="margin-top:10px">${esc(S.accMsg)}</div>` : "";
+  return `<div class="card access" id="accessCard"><h3 style="margin-top:0">Enter the password</h3>
+    <p>This survey is open to invited participants. Please enter the password that the survey team sent you by e-mail. It is asked only once on this device.</p>
+    <div class="fld"><label class="lbl" for="acc_pw">Password</label><input type="${S.accShow ? "text" : "password"}" id="acc_pw" value="${esc(S.accPw || "")}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="200"></div>
+    <label class="small" style="display:inline-flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="acc_show" ${S.accShow ? "checked" : ""}> Show the password</label>
+    <div style="margin-top:12px"><button type="button" class="btn pri" data-act="accenter" ${S.accBusy?"disabled":""}>${S.accBusy ? "Checking …" : "Start the survey →"}</button></div>${m}</div>`;
+}
+async function accEnter(){
+  if (S.accBusy) return; const inp = document.getElementById("acc_pw"); if (inp) S.accPw = inp.value; const pw = String(S.accPw || "").trim().normalize("NFC");
+  const fail = t => { S.accBusy = false; S.accMsg = t; render(); const i2 = document.getElementById("acc_pw"); if (i2) i2.focus(); };
+  if (!pw) return fail("Please enter the password.");
+  S.accBusy = true; S.accMsg = null; render();
+  let f; try { f = await accFile(); } catch(e){ return fail("The password could not be checked, because this device has no connection to the survey storage at the moment. Please try again when it is online."); }
+  const ok = await accMatches(pw, f);
+  if (ok === null) return fail("The password check of this survey is not set up yet. Please inform the survey team.");
+  if (!ok) return fail("This password is not correct. Please check the e-mail from the survey team; capital and small letters matter.");
+  ACC = {state:"ok", at:new Date().toISOString()}; accSave(); S.accBusy = false; S.accMsg = null; S.accessOpen = false; S.accPw = ""; S.accShow = false;
+  const c0 = S.active ? S.list[S.active] : null;
+  if (c0 && subState(c0).state !== "empty") { S.confirmNew = true; render(); return; }
+  const id = newAssessment(); setActive(id); S.cur = id; S.view = "step"; S.step = "about"; S.submit = null; S.returnTo = null; S.evDraft = null; S.homeNote = null; S.confirmNew = false; saveNow(); render(); window.scrollTo(0,0);
+}
+
+/* ---------- tester notes: a box beside every question, switched on with "?tester" behind the link ----------
+   The notes are not part of the answers. They are sent encrypted as a file of their own when the survey is submitted. */
+const TEST_KEY = "o2e-tester";
+try { const q = new URLSearchParams(location.search); if (q.has("tester")) { if (q.get("tester") === "0") localStorage.removeItem(TEST_KEY); else localStorage.setItem(TEST_KEY, "1"); } } catch(e){}
+let TESTER = false; try { TESTER = localStorage.getItem(TEST_KEY) === "1"; } catch(e){}
+const FB_KINDS = [["bug","Bug / error"],["unclear","Unclear wording"],["change","Change request"],["other","Other comment"]];
+const fbItems = (s, a) => [["","Whole page"]].concat(flatFields(s.fields || [], a).filter(f => f.id && inputTypes.has(f.t) && (f.label || f.ex)).map(f => [f.id, f.label || f.ex]));
+function fbHTML(s){
+  if (!TESTER) return ""; const c = cur(); const stored = ((c.fb || {})[s.id]) || []; const list = stored.length ? stored : [{item:"", kind:"bug", text:""}]; const items = fbItems(s, c.answers); const n = stored.filter(x => filled(x.text)).length;
+  return `<aside class="fbbox" aria-label="Tester notes"><div class="fb-h">Tester notes for this page${n ? ` <span class="fb-n">${n}</span>` : ""}</div><p class="small muted" style="margin:0 0 6px">Bugs, unclear wording, change requests. The notes are sent to the survey team when you submit the survey.</p>${list.map((x, i) => `<div class="fb-note"><div class="fb-row"><select data-kind="fb" data-i="${i}" data-f="item" aria-label="Item the note refers to">${items.map(([k, l]) => `<option value="${esc(k)}" ${x.item === k ? "selected" : ""}>${esc(l.length > 46 ? l.slice(0, 44) + "…" : l)}</option>`).join("")}</select><select data-kind="fb" data-i="${i}" data-f="kind" aria-label="Type of note">${FB_KINDS.map(([k, l]) => `<option value="${k}" ${x.kind === k ? "selected" : ""}>${l}</option>`).join("")}</select>${stored.length > 1 ? `<button type="button" class="btn sm ghost" data-act="fbdel" data-i="${i}" aria-label="Remove this note">✕</button>` : ""}</div><textarea id="fb_${s.id}_${i}" data-kind="fb" data-i="${i}" data-f="text" rows="3" placeholder="What did you notice?">${esc(x.text || "")}</textarea></div>`).join("")}<button type="button" class="btn sm" data-act="fbadd">+ Add a note</button></aside>`;
+}
+function fbList(c){ const out = []; STEPS.forEach(s => (((c.fb || {})[s.id]) || []).forEach(x => { if (!filled(x.text)) return; const f = x.item ? flatFields(s.fields || [], c.answers || {}).find(y => y.id === x.item) : null;
+  out.push({step:s.id, q:String(s.xno || ""), shown:String(s.no || ""), page:s.title, item:x.item || "", item_label: f ? (f.label || f.ex || x.item) : "Whole page", kind:x.kind || "other", text:String(x.text).trim(), at:x.at || ""}); })); return out; }
+function fbHash(c){ const t = JSON.stringify(fbList(c).map(x => [x.step, x.item, x.kind, x.text])); let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return String(h >>> 0); }
+function fbOpen(c){ return !!(c && c.fb) && fbList(c).length > 0 && c.fbSent !== fbHash(c); }
+async function sendFeedback(c){
+  if (!fbOpen(c)) return 0; const notes = fbList(c); const now = new Date(); const a = c.answers || {}; const KL = Object.fromEntries(FB_KINDS);
+  const enc = await encryptPayload({format:"o2e-feedback", version:1, app_version:APP_VERSION, id:c.code, tester:a.meta_name || "", country:a.meta_country || "", submitted_at:now.toISOString(), notes});
+  const mail = `Tester notes for the Power & Oxygen Supply Survey\n\nTester: ${a.meta_name || "(no name)"}\nSurvey ID: ${c.code}\nSurvey version: ${APP_VERSION}\nNumber of notes: ${notes.length}\n\n` + notes.map(x => `${x.shown ? "Question " + x.shown + ": " : ""}${x.page}\nItem: ${x.item_label}\nType: ${KL[x.kind] || x.kind}\n${x.text}\n`).join("\n");
+  await ghPut(`${CONFIG.GITHUB_PATH || "responses"}/_feedback/${c.code}/${stamp(now)}.json`, JSON.stringify(Object.assign({id:c.code, submitted_at:now.toISOString()}, enc)), `Tester notes ${c.code} (${notes.length})`, false, mail);
+  c.fbSent = fbHash(c); saveListOnly(); return notes.length;
+}
+
 /* ---------- boot ---------- */
+if (!ACC && Object.values(S.list).some(c => c && !c.example)) { ACC = {state:"ok", at:new Date().toISOString(), earlier:true}; accSave(); }   // devices that already hold a survey
 (function(){ const q = new URLSearchParams(location.search); S.demo = q.has("demo"); if (q.has("test") || location.hash === "#test") S.view = "test"; })();
 load(); render();
+/* offline use: after one visit with a connection the page is kept by the browser and opens without internet (sw.js next to this file) */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch(e){} }
+setTimeout(autoTick, 2500);
+setTimeout(loadHotline, 300);
 
 })();
 </script>
