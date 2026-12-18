@@ -996,7 +996,7 @@ const TIMES = Array.from({length:49}, (_,i)=>`${String(Math.floor(i/2)).padStart
 const tmin = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
 
 /* ---------- state & storage ---------- */
-const APP_VERSION = "3.4";
+const APP_VERSION = "3.4.1";
 const KEY = "o2e-survey-v2";
 let storageOK = true;
 let S = {list:{}, cur:null, view:"home", step:"about", railOpen:false, lastSaved:null, showSkipped:false, consent:false, submit:null, demo:false, test:false};
@@ -1804,6 +1804,7 @@ function welcomeHTML(){
   const c0 = S.active ? S.list[S.active] : null;
   const note = S.homeNote;
   return `<div class="home">
+   ${ghReady() || S.demo ? "" : `<div class="banner" role="alert" style="background:#FDECEA;border-color:#E0A39A;color:#7A1F14"><b>This copy of the survey is not connected to the storage.</b> ${CONFIG._file ? "Its settings file (o2e-config.js) is incomplete." : "Its settings file (o2e-config.js) was not found next to it."} Answers cannot be sent, and the password is not asked. Please open the survey with the link from the survey team.</div>`}
    ${storageOK?"":`<div class="banner">This browser does not allow saving answers on this device (for example in a private window). You can still fill in the survey, but please submit before closing the page.</div>`}
    <div class="welcome">
     ${note ? `<div class="note-ok" role="status"><b>${note.photosOnly ? "Your photos have been sent." : note.auto ? "You are online again: your answers were sent automatically." : "Thank you, your answers have been submitted."}</b><br>Survey ID <b class="mono">${esc(note.code)}</b> · ${esc(new Date(note.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"}))}. The survey stays on this device: you can change or complete it at any time and submit an update.${note.photosLeft ? `<br><b>${note.photosLeft} photo(s) could not be sent yet.</b> They will be sent automatically when the connection allows it and this page is open.` : ""}</div>` : ""}
